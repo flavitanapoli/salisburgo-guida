@@ -75,7 +75,7 @@ window.DOM={
     "old": {
      "src": "foto/cupola-1944.jpg",
      "cap": "Il Duomo con la cupola distrutta, 1944-45.",
-     "autore": "Archiv der Erzdiözese Salzburg (credito da confermare)",
+     "autore": "Archiv der Erzdiözese Salzburg",
      "licenza": "Uso concesso all'Archivio (da confermare per iscritto)",
      "licUrl": "",
      "link": "https://www.domquartier.at/wp-content/uploads/2019/12/Ins-Herz-getroffen.pdf"
@@ -192,7 +192,7 @@ window.DOM={
   "ieri": {
    "src": "foto/cupola-1944.jpg",
    "cap": "Il Duomo con la cupola distrutta, 1944-45.",
-   "autore": "Archiv der Erzdiözese Salzburg (credito da confermare)",
+   "autore": "Archiv der Erzdiözese Salzburg",
    "licenza": "Uso concesso all'Archivio (da confermare per iscritto)",
    "licUrl": "",
    "link": "https://www.domquartier.at/wp-content/uploads/2019/12/Ins-Herz-getroffen.pdf"
