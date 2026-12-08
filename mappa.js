@@ -52,11 +52,13 @@ const vera=(el,base)=>{const M=window.MAPPA,L=window.L;
  const pop=(n,nome,url)=>`<b>Tappa ${n}</b><span class="nm">${e(nome)}</span><a class="ap" href="${base+url}">Apri la tappa ▶</a>`;
  const tutti=[...M.pins];if(M.fuori)tutti.unshift(M.fuori);
  const mk={};tutti.forEach(p=>{mk[p.n]=L.marker([p.lat,p.lon],{icon:ico(p.n),title:'Tappa '+p.n+', '+p.nome}).addTo(map).bindPopup(pop(p.n,p.nome,p.url))});
- if(M.pranzo)L.marker([M.pranzo.lat,M.pranzo.lon],{icon:ico('🍴',' pr')}).addTo(map).bindPopup(`<span class="nm">${e(M.pranzo.nome)}</span>${e(M.pranzo.via||'')}`);
+ let mp=null;if(M.pranzo)mp=L.marker([M.pranzo.lat,M.pranzo.lon],{icon:ico('🍴',' pr')}).addTo(map).bindPopup(`<span class="nm">${e(M.pranzo.nome)}</span>${e(M.pranzo.via||'')}`);
  (M.bagni||[]).forEach(w=>L.marker([w.lat,w.lon],{icon:L.divIcon({className:'',html:`<span class="wc${w.acc?' acc':''}">🚻${w.acc?'♿':''}${w.pag?'<i>€</i>':''}</span>`,iconSize:[44,28],iconAnchor:[22,14],popupAnchor:[0,-12]}),title:'Bagno: '+w.nome}).addTo(map).bindPopup(`<b>Bagno pubblico</b><span class="nm">${e(w.nome)}</span>${w.acc?'Accessibile in carrozzina. ':'Non accessibile in carrozzina. '}${w.pag?'A pagamento.':'Gratuito.'}`));
  const fit=()=>{map.invalidateSize();map.fitBounds(L.latLngBounds(M.pins.map(p=>[p.lat,p.lon])),{padding:[34,34]})};fit();setTimeout(fit,300);
  if(M.fuori){const b=document.createElement('button');b.className='mp0';b.textContent='↖ 0 · Pöstlingberg';box.appendChild(b);
   L.DomEvent.disableClickPropagation(b);b.onclick=()=>{map.flyTo([M.fuori.lat,M.fuori.lon],15);setTimeout(()=>mk[0].openPopup(),900)}}
+ if(mp){const b=document.createElement('button');b.className='mp0';b.textContent='🍴 Pranzo';box.appendChild(b);
+  L.DomEvent.disableClickPropagation(b);let su=false;b.onclick=()=>{su=!su;if(su){map.flyTo([M.pranzo.lat,M.pranzo.lon],16);setTimeout(()=>mp.openPopup(),900);b.textContent='↩ Le tappe'}else{map.closePopup();fit();b.textContent='🍴 Pranzo'}}}
  stato={tipo:'vera',map,me:null}};
 
 window.disegnaMappa=function(el,base){
