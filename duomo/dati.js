@@ -131,7 +131,7 @@ window.DOM={
  ],
  "pianta": {
   "titolo": "Pianta schematica del Duomo",
-  "nota": "Disegno schematico, non in scala. Toccate un numero per aprire il capitolo.",
+  "nota": "Disegno schematico, non in scala.",
   "punti": [
    {
     "n": 1,

@@ -62,7 +62,7 @@ details summary{min-height:44px;display:flex;align-items:center;font-weight:700;
 .ba{position:relative;overflow:hidden;border-radius:14px;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#222;margin:12px 0 4px}.ba img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none}.ba .old{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
 .ba .ln{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);pointer-events:none}.ba .kn{position:absolute;top:50%;left:var(--x,50%);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;color:var(--goldtx);display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:none}
 .ba .tg{position:absolute;top:10px;padding:4px 10px;border-radius:20px;background:rgba(0,0,0,.6);color:#fff;font-weight:700;font-size:.9rem;pointer-events:none}.ba .tg.l{left:10px}.ba .tg.r{right:10px}.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
-.pnt{background:var(--panel);border-radius:14px;padding:10px;margin:12px 0}.pnt svg{display:block;width:100%;max-width:340px;margin:0 auto}.pnt p{font-size:.85rem;color:var(--soft);text-align:center;margin:.3em 0 0}.pnt a{cursor:pointer}
+.pnt{background:var(--panel);border-radius:14px;padding:10px;margin:12px 0}.pnt svg{display:block;width:100%;max-width:230px;margin:0 auto}.pnt .pq{font-size:1rem;color:inherit;margin:0 0 .4em}.pnt p{font-size:.85rem;color:var(--soft);text-align:center;margin:.3em 0 0}.pnt a{cursor:pointer}
 .nc{position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:99px;padding:1px 10px;font-size:.75rem;color:var(--soft)}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -100,12 +100,13 @@ const mus=m=>`<div class="mus"><b>♪ ${esc(m.titolo)}</b><p>${esc(m.testo)}</p>
 const prima=b=>b.pair?`<div class="pair"><figure class="fig"><img src="${esc(b.old.src)}" alt="${esc(b.old.cap)}" loading="lazy"><figcaption><b>${esc(b.tagL)}</b> · ${esc(b.old.cap)} Foto: ${esc(b.old.autore)}.</figcaption></figure><figure class="fig"><img src="${esc(b.new.src)}" alt="${esc(b.new.cap)}" loading="lazy"><figcaption><b>${esc(b.tagR)}</b> · ${esc(b.new.cap)} Foto: ${esc(b.new.autore)}, ${esc(b.new.licenza)}.</figcaption></figure><p class="src">${esc(b.nota||'')}</p></div>`:b.old&&b.new?`<div class="ba" style="--x:50%"><img src="${esc(b.new.src)}" alt="${esc(b.new.cap)}"><img class="old" src="${esc(b.old.src)}" alt="${esc(b.old.cap)}"><span class="tg l">${esc(b.tagL)}</span><span class="tg r">${esc(b.tagR)}</span><span class="ln"></span><span class="kn" aria-hidden="true">⇆</span><input type="range" min="0" max="100" value="50" aria-label="Confronto prima e dopo"></div><p class="src">${esc(b.nota||'Trascinate la linea per vedere il prima e il dopo.')}</p>`:'';
 /* pianta schematica (non in scala): ingresso in basso, altare in alto; i numeri aprono i capitoli */
 const apr=x=>`<div class="mus apr"><b>${esc(x.titolo)}</b>${x.src?`<div class="acts"><button class="play" data-a="${esc(x.src)}">▶ Ascolta</button><button class="rd rd2">📖 Leggi</button></div>`:''}<div class="txt2"${x.src?' hidden':''}>${x.testo.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${x.musica?mus(x.musica):''}</div>`;
-const pianta=()=>{const P=D.pianta,k='#b08a3e',i='#3a2f2b',f='#f3ece6';let s=`<svg viewBox="0 0 200 300" role="img" aria-label="${esc(P.titolo)}">`;
+const pianta=cur=>{const P=D.pianta,k='#b08a3e',i='#3a2f2b',f='#f3ece6';let s=`<svg viewBox="0 0 200 300" role="img" aria-label="${esc(P.titolo)}">`;
  s+=`<path d="M70 280 V150 H20 V110 H70 V40 Q100 10 130 40 V110 H180 V150 H130 V280 Z" fill="#fff" stroke="${i}" stroke-width="2.5"/>`;
  for(let r=0;r<4;r++){const y=172+r*26;s+=`<rect x="52" y="${y}" width="18" height="22" fill="${f}" stroke="${i}" stroke-width="1.2"/><rect x="130" y="${y}" width="18" height="22" fill="${f}" stroke="${i}" stroke-width="1.2"/>`}
  s+=`<circle cx="100" cy="130" r="22" fill="none" stroke="${k}" stroke-width="2" stroke-dasharray="4 3"/><rect x="90" y="40" width="20" height="10" fill="${i}"/><text x="100" y="64" text-anchor="middle" font-size="10" fill="${i}">altare</text><text x="100" y="296" text-anchor="middle" font-size="10" fill="${i}">ingresso</text>`;
- P.punti.forEach(p=>{s+=`<a data-go="${esc(p.cap)}" aria-label="${esc(p.nome)}"><circle cx="${p.x}" cy="${p.y}" r="11" fill="${k}" stroke="#fff" stroke-width="2"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${p.n}</text></a>`});
- return `<div class="pnt">${s}</svg><p>${esc(P.nota)}</p></div>`;};
+ const qui=P.punti.find(p=>p.cap===cur);
+ P.punti.forEach(p=>{const on=p===qui;s+=`<a data-go="${esc(p.cap)}" aria-label="${esc(p.n+'. '+p.nome)}">${on?`<circle cx="${p.x}" cy="${p.y}" r="17" fill="none" stroke="${k}" stroke-width="2"/>`:''}<circle cx="${p.x}" cy="${p.y}" r="12" fill="${on?k:'#fff'}" stroke="${on?'#fff':k}" stroke-width="2"/><text x="${p.x}" y="${p.y+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="${on?'#fff':k}">${p.n}</text></a>`});
+ return `<div class="pnt"><p class="pq">${qui?`Voi siete qui: <b>${qui.n}. ${esc(qui.nome)}</b>`:''}</p>${s}</svg><p>${esc(P.nota)} Toccate un altro numero per andare a quel punto.</p></div>`;};
 const C=D.capitoli,N=C.length,haAudio=Object.keys(D.audio||{}).length>0;
 
 /* schermate: 0 = arrivo, 1..N = capitoli, N+1 = fine */
@@ -120,7 +121,7 @@ C.forEach((c,i)=>{const a=D.audio&&D.audio[c.id];
  h+=`<section class="scr" data-s="${i+1}" id="${c.id}" hidden><div class="k hd">Capitolo ${i+1} di ${N}</div>
  <div class="ch-h"><h2>${esc(c.titolo)}</h2><span class="min">${c.min} min</span></div>
  ${a?`<div class="acts"><button class="play" data-a="${esc(a)}">▶ Ascolta</button><button class="rd">📖 Leggi</button></div>`:''}
- ${c.foto?fig(c.foto):''}${D.pianta&&D.pianta.in===c.id?pianta():''}<div class="txt"${a?' hidden':''}>${c.testo.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${c.prima?prima(c.prima):''}${c.musica?mus(c.musica):''}${c.apr?apr(c.apr):''}</section>`});
+ ${c.foto?fig(c.foto):''}<div class="txt"${a?' hidden':''}>${c.testo.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${c.prima?prima(c.prima):''}${c.musica?mus(c.musica):''}${c.apr?apr(c.apr):''}${D.pianta&&D.pianta.punti.some(p=>p.cap===c.id)?pianta(c.id):''}</section>`});
 const d=D.dopo;
 h+=`<section class="scr" data-s="${N+1}" hidden><div class="k hd">Fine della tappa</div>
  <div class="next">${d.n?`<div class="k">Prossima tappa · ${d.n} di 5</div><h2>${esc(d.nome)}</h2>

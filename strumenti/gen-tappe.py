@@ -14,14 +14,14 @@ EXTRA = {
          fonti=[['salzburg.info, Mozarts Geburtshaus', 'https://salzburg.info/de/sehenswertes/top10/mozarts-geburtshaus'], ['Wikipedia, Kollegienkirche', 'https://en.wikipedia.org/wiki/Kollegienkirche,_Salzburg'], ['salzburg.info, Kollegienkirche', 'https://salzburg.info/de/sehenswertes/kirchen-friedhoefe/kollegienkirche']]),
  4: dict(cerca=['Il tritone in cima alla fontana', 'La corona degli angeli sopra Maria', 'La porta di Manzù', 'Il fonte battesimale sui leoni'],
          fonti=[['Wikipedia, Salzburger Dom', 'https://de.wikipedia.org/wiki/Salzburger_Dom'], ['salzburg.info, Dom zu Salzburg', 'https://salzburg.info/de/sehenswertes/kirchen-friedhoefe/salzburger-dom'], ['salzburg.info, Domplatz e Mariensäule', 'https://salzburg.info/de/sehenswertes/plaetze-strassen/domplatz-marienstatue'], ['mediathek.at, Mozart a Salisburgo', 'https://www.mediathek.at/en/mozart/salzburg-und-auf-reisen-1773-1781']],
-         pianta=dict(in_='c3', titolo='Pianta schematica del Duomo', nota='Disegno schematico, non in scala. Toccate un numero per aprire il capitolo.',
+         pianta=dict(in_='c3', titolo='Pianta schematica del Duomo', nota='Disegno schematico, non in scala.',
                      punti=[dict(n=1, cap='c3', nome='L\'ingresso', x=100, y=262), dict(n=2, cap='c4', nome='Il fonte battesimale', x=61, y=257), dict(n=3, cap='c5', nome='La cupola', x=100, y=130), dict(n=4, cap='c6', nome='L\'altare maggiore', x=100, y=86)])),
  5: dict(cerca=['L\'antica tomba di san Ruperto vicino all\'altare', 'Le croci di ferro battuto nel cimitero', 'Le aperture delle catacombe nella roccia'],
          fonti=[['Wikipedia, St Peter\'s Abbey', 'https://en.wikipedia.org/wiki/Saint_Peter%27s_Abbey,_Salzburg'], ['salzburg.info, St. Peter, cimitero e catacombe', 'https://www.salzburg.info/de/sehenswertes/kirchen-friedhoefe/erzabtei-st-peter-friedhof-katakomben'], ['Wikipedia, Grande Messa in do minore', 'https://en.wikipedia.org/wiki/K._427']]),
 }
 MUSICA = {'Astro del ciel': dict(titolo='«Astro del ciel», la melodia a campane', testo='La melodia di Franz Xaver Gruber, del 1818, suonata come un carillon di campane.', src='audio/astro-del-ciel-campane.mp3', cred='Melodia di F. X. Gruber (1818), pubblico dominio. Versione a campane creata per questa guida.'), 'Grande Messa in do minore': dict(titolo='«Et incarnatus est», dalla Grande Messa in do minore (i primi 4 minuti)', testo='Le parti di soprano Mozart le scrisse per la voce di Constanze.', src='audio/mozart-et-incarnatus-breve.mp3', cred='Registrazione: St Matthew\'s Concert Choir e West London Sinfonia (2011), da IMSLP, pubblico dominio (CC0).'), 'Ave verum': dict(titolo='«Ave verum corpus»', testo='Mozart lo scrisse nel giugno 1791, meno di sei mesi prima di morire.', src='audio/mozart-ave-verum.mp3', cred='Registrazione: coro e orchestra di Senftenberg (2008), caricata da Ssolbergj su Wikimedia Commons, CC BY-SA 3.0.')}
 # Versioni dei file: aumentale quando cambiano, così i telefoni scaricano quelli nuovi.
-DATI_V, TAPPA_V = 24, 10
+DATI_V, TAPPA_V = 25, 11
 txt = open(src, encoding='utf-8').read()
 parti = re.split(r'\n# Tappa ', txt)[1:]
 tappe = []
