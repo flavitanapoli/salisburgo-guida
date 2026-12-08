@@ -41,8 +41,8 @@ window.DOM={
    "musica": {
     "titolo": "«Et incarnatus est», dalla Grande Messa in do minore",
     "testo": "Le parti di soprano Mozart le scrisse per la voce di Constanze.",
-    "src": "",
-    "cred": ""
+    "src": "audio/mozart-et-incarnatus.mp3",
+    "cred": "Registrazione: Carolus e West London Sinfonia, da IMSLP, pubblico dominio (CC0)."
    }
   },
   {
@@ -95,6 +95,14 @@ window.DOM={
   }
  },
  "audio": {},
+ "musica": {
+  "c3": {
+   "titolo": "«Et incarnatus est», dalla Grande Messa in do minore",
+   "testo": "Le parti di soprano Mozart le scrisse per la voce di Constanze.",
+   "src": "audio/mozart-et-incarnatus.mp3",
+   "cred": "Registrazione: Carolus e West London Sinfonia, da IMSLP, pubblico dominio (CC0)."
+  }
+ },
  "dopo": {
   "n": 0,
   "nome": "Tutte le tappe",

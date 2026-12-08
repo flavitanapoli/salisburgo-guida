@@ -1,0 +1,24 @@
+# Scarica la musica (registrazione CC0 da IMSLP), la comprime per il telefono e la salva nel repository.
+# Si avvia a mano: GitHub > Actions > "Scarica la musica" > Run workflow.
+name: Scarica la musica
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  musica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scarica e comprimi
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          mkdir -p stpeter/audio
+          curl -sSfL -A "guida-audio-salisburgo/1.0" -b "imslpdisclaimeraccepted=yes" -o /tmp/orig.mp3 \
+            "https://ks15.imslp.org/files/imglnks/usimg/e/e6/IMSLP490859-PMLP61174-1010EtIncarnatusEst.mp3"
+          ffprobe -v error -show_entries format=duration,bit_rate -of default=nw=1 /tmp/orig.mp3
+          ffmpeg -v error -y -i /tmp/orig.mp3 -af "loudnorm=I=-18:TP=-2:LRA=11" -ar 44100 -b:a 128k stpeter/audio/mozart-et-incarnatus.mp3
+          ls -l stpeter/audio
+      - name: Salva
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add stpeter/audio/*.mp3 && git commit -m "Musica: Et incarnatus est (CC0, IMSLP)" && git push || echo "niente di nuovo"

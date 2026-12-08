@@ -76,6 +76,7 @@ window.DOM={
   }
  },
  "audio": {},
+ "musica": {},
  "dopo": {
   "n": 2,
   "nome": "Makartplatz e ponte Marko Feingold",

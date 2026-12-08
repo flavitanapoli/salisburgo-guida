@@ -76,6 +76,7 @@ window.DOM={
   }
  },
  "audio": {},
+ "musica": {},
  "dopo": {
   "n": 3,
   "nome": "Getreidegasse e Universitätsplatz",

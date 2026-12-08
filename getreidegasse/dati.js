@@ -91,6 +91,7 @@ window.DOM={
   }
  },
  "audio": {},
+ "musica": {},
  "dopo": {
   "n": 4,
   "nome": "Residenzplatz e Duomo",

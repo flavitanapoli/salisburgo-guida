@@ -19,7 +19,9 @@ EXTRA = {
  5: dict(cerca=['L\'antica tomba di san Ruperto vicino all\'altare', 'Le croci di ferro battuto nel cimitero', 'Le aperture delle catacombe nella roccia'],
          fonti=[['Wikipedia, St Peter\'s Abbey', 'https://en.wikipedia.org/wiki/Saint_Peter%27s_Abbey,_Salzburg'], ['salzburg.info, St. Peter, cimitero e catacombe', 'https://www.salzburg.info/de/sehenswertes/kirchen-friedhoefe/erzabtei-st-peter-friedhof-katakomben'], ['Wikipedia, Grande Messa in do minore', 'https://en.wikipedia.org/wiki/K._427']]),
 }
-MUSICA = {'Grande Messa in do minore': dict(titolo='«Et incarnatus est», dalla Grande Messa in do minore', testo='Le parti di soprano Mozart le scrisse per la voce di Constanze.', src='', cred='')}
+MUSICA = {'Grande Messa in do minore': dict(titolo='«Et incarnatus est», dalla Grande Messa in do minore', testo='Le parti di soprano Mozart le scrisse per la voce di Constanze.', src='audio/mozart-et-incarnatus.mp3', cred='Registrazione: Carolus e West London Sinfonia, da IMSLP, pubblico dominio (CC0).')}
+# Versioni dei file: aumentale quando cambiano, così i telefoni scaricano quelli nuovi.
+DATI_V, TAPPA_V = 5, 3
 txt = open(src, encoding='utf-8').read()
 parti = re.split(r'\n# Tappa ', txt)[1:]
 tappe = []
@@ -54,6 +56,7 @@ for i, D in enumerate(tappe):
     if 'pianta' in e:
         pp = dict(e['pianta']); pp['in'] = pp.pop('in_'); D['pianta'] = pp
     D['foto'] = {}; D['audio'] = {}
+    D['musica'] = {c['id']: c['musica'] for c in D['capitoli'] if c.get('musica', {}).get('src')}
     for f in FOTO:
         if f['tappa'] != D['slug']: continue
         D['foto'][f['nome']] = dict(src='foto/' + f['file'], cap=f['cap'], autore=f['autore'], licenza=f['licenza'], licUrl=f['licUrl'], link=f['link'])
@@ -78,9 +81,9 @@ for i, D in enumerate(tappe):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 </head><body>
-<script src="dati.js?v=1"></script>
-<script src="../tappa.js?v=1"></script>
+<script src="dati.js?v=%d"></script>
+<script src="../tappa.js?v=%d"></script>
 <script>document.title=DOM.titolo+' · Cammino Sonoro di Salisburgo';if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});</script>
 </body></html>
-''')
+''' % (DATI_V, TAPPA_V))
     print(D['n'], D['slug'], len(D['capitoli']), 'capitoli', D['durata'])

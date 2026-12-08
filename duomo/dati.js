@@ -173,6 +173,7 @@ window.DOM={
   }
  },
  "audio": {},
+ "musica": {},
  "dopo": {
   "n": 5,
   "nome": "St. Peter",
