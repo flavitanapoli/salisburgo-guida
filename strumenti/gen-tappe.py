@@ -21,7 +21,7 @@ EXTRA = {
 }
 MUSICA = {'Grande Messa in do minore': dict(titolo='«Et incarnatus est», dalla Grande Messa in do minore (i primi 4 minuti)', testo='Le parti di soprano Mozart le scrisse per la voce di Constanze.', src='audio/mozart-et-incarnatus-breve.mp3', cred='Registrazione: St Matthew\'s Concert Choir e West London Sinfonia (2011), da IMSLP, pubblico dominio (CC0).')}
 # Versioni dei file: aumentale quando cambiano, così i telefoni scaricano quelli nuovi.
-DATI_V, TAPPA_V = 8, 3
+DATI_V, TAPPA_V = 9, 3
 txt = open(src, encoding='utf-8').read()
 parti = re.split(r'\n# Tappa ', txt)[1:]
 tappe = []

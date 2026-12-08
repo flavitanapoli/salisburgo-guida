@@ -172,7 +172,9 @@ window.DOM={
    "link": "https://commons.wikimedia.org/wiki/File:2017-02-19-Panorama-Salzburg--Dom-0998-1000.jpg"
   }
  },
- "audio": {},
+ "audio": {
+  "c2": "audio/duomo-2.mp3"
+ },
  "musica": {},
  "dopo": {
   "n": 5,
