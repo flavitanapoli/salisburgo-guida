@@ -39,7 +39,7 @@ window.DOM={
    ],
    "foto": null,
    "musica": {
-    "titolo": "«Et incarnatus est», dalla Grande Messa in do minore",
+    "titolo": "«Et incarnatus est», dalla Grande Messa in do minore (i primi 4 minuti)",
     "testo": "Le parti di soprano Mozart le scrisse per la voce di Constanze.",
     "src": "audio/mozart-et-incarnatus-breve.mp3",
     "cred": "Registrazione: St Matthew's Concert Choir e West London Sinfonia (2011), da IMSLP, pubblico dominio (CC0)."
@@ -97,7 +97,7 @@ window.DOM={
  "audio": {},
  "musica": {
   "c3": {
-   "titolo": "«Et incarnatus est», dalla Grande Messa in do minore",
+   "titolo": "«Et incarnatus est», dalla Grande Messa in do minore (i primi 4 minuti)",
    "testo": "Le parti di soprano Mozart le scrisse per la voce di Constanze.",
    "src": "audio/mozart-et-incarnatus-breve.mp3",
    "cred": "Registrazione: St Matthew's Concert Choir e West London Sinfonia (2011), da IMSLP, pubblico dominio (CC0)."
