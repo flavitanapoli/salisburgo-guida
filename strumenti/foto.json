@@ -273,5 +273,27 @@
   "licUrl": "https://creativecommons.org/licenses/by/4.0",
   "link": "https://commons.wikimedia.org/wiki/File:20230610_Petersfriedhof_Salzburg_01.jpg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/20230610_Petersfriedhof_Salzburg_01.jpg/1280px-20230610_Petersfriedhof_Salzburg_01.jpg"
+ },
+ {
+  "tappa": "duomo",
+  "nome": "c3",
+  "file": "navata.jpg",
+  "cap": "La navata del Duomo vista dall'ingresso.",
+  "autore": "Diego Delso",
+  "licenza": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Catedral_de_Salzburgo,_Salzburgo,_Austria,_2019-05-19,_DD_08.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Catedral_de_Salzburgo%2C_Salzburgo%2C_Austria%2C_2019-05-19%2C_DD_08.jpg/1280px-Catedral_de_Salzburgo%2C_Salzburgo%2C_Austria%2C_2019-05-19%2C_DD_08.jpg"
+ },
+ {
+  "tappa": "duomo",
+  "nome": "c6",
+  "file": "altare.jpg",
+  "cap": "L'altare maggiore con la pala della Risurrezione.",
+  "autore": "Zairon",
+  "licenza": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Dom_St._Virgil_%26_Rupert_Innen_Hochaltar_6.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Salzburg_Dom_St._Virgil_%26_Rupert_Innen_Hochaltar_6.jpg/1280px-Salzburg_Dom_St._Virgil_%26_Rupert_Innen_Hochaltar_6.jpg"
  }
 ]

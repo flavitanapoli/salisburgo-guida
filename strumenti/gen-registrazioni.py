@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Crea il file con i testi da registrare per Francesca, leggendo i dati.js delle tappe e la pagina iniziale.
+"""Crea il file con i testi da registrare da registrare, leggendo i dati.js delle tappe e la pagina iniziale.
 Uso: python3 -I strumenti/gen-registrazioni.py CARTELLA_SITO FILE_USCITA"""
 import json, re, sys, os, html
 site, out = sys.argv[1], sys.argv[2]
@@ -18,7 +18,7 @@ for s in SLUG:
         tracce.append(dict(file='%s-%d.mp3' % (s, k), dove='Tappa %d · %s, capitolo %d di %d' % (D['n'], D['titolo'], k, len(D['capitoli'])), titolo=c['titolo'], testo=c['testo']))
 tot = 0
 righe = ['CAMMINO SONORO DI SALISBURGO · TESTI DA REGISTRARE', '',
- 'Ciao Francesca! Qui ci sono tutti i testi della guida, %d tracce.' % len(tracce),
+ 'Qui ci sono tutti i testi della guida, %d tracce.' % len(tracce),
  'Ogni traccia diventa un file audio separato: salvalo con il nome scritto in «FILE».',
  'Le durate sono stimate a %d parole al minuto, come per Linz.' % PAROLE_MIN,
  'Lascia un secondo di silenzio all\'inizio e alla fine. Se sbagli una frase, ripetila intera: tagliamo noi.',

@@ -15,13 +15,13 @@ EXTRA = {
  4: dict(cerca=['Il tritone in cima alla fontana', 'La corona degli angeli sopra Maria', 'La porta di Manzù', 'Il fonte battesimale sui leoni'],
          fonti=[['Wikipedia, Salzburger Dom', 'https://de.wikipedia.org/wiki/Salzburger_Dom'], ['salzburg.info, Dom zu Salzburg', 'https://salzburg.info/de/sehenswertes/kirchen-friedhoefe/salzburger-dom'], ['salzburg.info, Domplatz e Mariensäule', 'https://salzburg.info/de/sehenswertes/plaetze-strassen/domplatz-marienstatue'], ['mediathek.at, Mozart a Salisburgo', 'https://www.mediathek.at/en/mozart/salzburg-und-auf-reisen-1773-1781']],
          pianta=dict(in_='c3', titolo='Pianta schematica del Duomo', nota='Disegno schematico, non in scala. Toccate un numero per aprire il capitolo.',
-                     punti=[dict(n=1, cap='c2', nome='Le porte di bronzo', x=100, y=262), dict(n=2, cap='c3', nome='La cupola', x=100, y=130), dict(n=3, cap='c4', nome='Il fonte battesimale', x=61, y=257)])),
+                     punti=[dict(n=1, cap='c3', nome='L\'ingresso', x=100, y=262), dict(n=2, cap='c4', nome='Il fonte battesimale', x=61, y=257), dict(n=3, cap='c5', nome='La cupola', x=100, y=130), dict(n=4, cap='c6', nome='L\'altare maggiore', x=100, y=86)])),
  5: dict(cerca=['L\'antica tomba di san Ruperto vicino all\'altare', 'Le croci di ferro battuto nel cimitero', 'Le aperture delle catacombe nella roccia'],
          fonti=[['Wikipedia, St Peter\'s Abbey', 'https://en.wikipedia.org/wiki/Saint_Peter%27s_Abbey,_Salzburg'], ['salzburg.info, St. Peter, cimitero e catacombe', 'https://www.salzburg.info/de/sehenswertes/kirchen-friedhoefe/erzabtei-st-peter-friedhof-katakomben'], ['Wikipedia, Grande Messa in do minore', 'https://en.wikipedia.org/wiki/K._427']]),
 }
 MUSICA = {'Grande Messa in do minore': dict(titolo='«Et incarnatus est», dalla Grande Messa in do minore (i primi 4 minuti)', testo='Le parti di soprano Mozart le scrisse per la voce di Constanze.', src='audio/mozart-et-incarnatus-breve.mp3', cred='Registrazione: St Matthew\'s Concert Choir e West London Sinfonia (2011), da IMSLP, pubblico dominio (CC0).')}
 # Versioni dei file: aumentale quando cambiano, così i telefoni scaricano quelli nuovi.
-DATI_V, TAPPA_V = 10, 3
+DATI_V, TAPPA_V = 11, 4
 txt = open(src, encoding='utf-8').read()
 parti = re.split(r'\n# Tappa ', txt)[1:]
 tappe = []
@@ -56,7 +56,7 @@ for i, D in enumerate(tappe):
     if 'pianta' in e:
         pp = dict(e['pianta']); pp['in'] = pp.pop('in_'); D['pianta'] = pp
     D['foto'] = {}
-    # Audio di Francesca: compare solo quando il file esiste (<tappa>/audio/<tappa>-<n>.mp3)
+    # Audio dei racconti: compare solo quando il file esiste (<tappa>/audio/<tappa>-<n>.mp3)
     D['audio'] = {c['id']: 'audio/%s-%d.mp3' % (D['slug'], k) for k, c in enumerate(D['capitoli'], 1)
                   if os.path.exists(os.path.join(out, D['slug'], 'audio', '%s-%d.mp3' % (D['slug'], k)))}
     D['musica'] = {c['id']: c['musica'] for c in D['capitoli'] if c.get('musica', {}).get('src')}
@@ -67,7 +67,7 @@ for i, D in enumerate(tappe):
             if c['id'] == f['nome']: c['foto'] = f['nome']
     if 'ieri' in D['foto'] and 'oggi' in D['foto']:
         for c in D['capitoli']:
-            if c['id'] == 'c3': c['prima'] = dict(pair=True, old=D['foto']['ieri'], new=D['foto']['oggi'], tagL='1944-45', tagR='Oggi',
+            if c['id'] == 'c5': c['prima'] = dict(pair=True, old=D['foto']['ieri'], new=D['foto']['oggi'], tagL='1944-45', tagR='Oggi',
                 nota='Due foto da punti di vista simili, non identici: in alto il Duomo dopo il bombardamento, sotto com\'è oggi.')
     if i + 1 < len(tappe):
         nx = tappe[i + 1]; D['dopo'] = dict(n=nx['n'], nome=nx['titolo'], url='../%s/' % nx['slug'])

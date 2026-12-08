@@ -81,7 +81,7 @@ let h=`<div class="bar"><div class="w"><div class="t"><small>Tappa ${D.n} di 5</
 h+=`<section class="scr" data-s="0"><div class="k"><a href="../">← Tutte le tappe</a> · Tappa ${D.n} di 5</div><h1>${esc(D.titolo)}</h1><p class="sub">${esc(D.sottotitolo)}</p>
  ${fig('copertina')}<span class="pill">${esc(D.durata)}</span><span class="pill">${N} capitoli</span>
  <div class="box"><b>Dove ci ritroviamo</b>${esc(D.ritrovo)}.</div>${D.nota?`<p class="src">${esc(D.nota)}</p>`:''}
- <p><b>🎧 Per ascoltare i racconti servono cuffie o auricolari collegati al telefono.</b></p>${haAudio?'':'<p class="soon">La voce di Francesca arriverà presto. Per ora potete leggere.</p>'}</section>`;
+ <p><b>🎧 Per ascoltare i racconti servono cuffie o auricolari collegati al telefono.</b></p>${haAudio?'':'<p class="soon">I racconti audio arriveranno presto. Per ora potete leggere.</p>'}</section>`;
 C.forEach((c,i)=>{const a=D.audio&&D.audio[c.id];
  h+=`<section class="scr" data-s="${i+1}" id="${c.id}" hidden><div class="k hd">Capitolo ${i+1} di ${N}</div>
  <div class="ch-h"><h2>${esc(c.titolo)}</h2><span class="min">${c.min} min</span></div>
@@ -96,7 +96,7 @@ h+=`<section class="scr" data-s="${N+1}" hidden><div class="k hd">Prima di ripar
 </div>
  <details><summary>Fonti e crediti</summary><ul class="src">${D.fonti.map(f=>`<li><a href="${esc(f[1])}">${esc(f[0])}</a></li>`).join('')}</ul>
  ${Object.keys(D.foto||{}).length?`<p class="src"><b>Foto</b>:</p><ul class="src">${Object.values(D.foto).filter((p,i,a)=>a.findIndex(q=>q.link===p.link)===i).map(p=>`<li><a href="${esc(p.link)}">${esc(p.cap.split('.')[0])}</a>: ${esc(p.autore)}, ${p.licUrl?`<a href="${esc(p.licUrl)}">${esc(p.licenza)}</a>`:esc(p.licenza)}</li>`).join('')}</ul>`:''}
- ${haAudio?'<p class="src">La voce è di Francesca.</p>':''}</details></section></main>
+ </details></section></main>
 <nav class="nav"><div class="w"><span class="nc" id="nc"></span><button id="nb">← Indietro</button><button id="nf"></button></div></nav>`;
 document.body.innerHTML=h;
 document.querySelectorAll('.ba').forEach(ba=>{const r=ba.querySelector('input');r.oninput=()=>ba.style.setProperty('--x',r.value+'%')});
