@@ -55,7 +55,10 @@ for i, D in enumerate(tappe):
     e = EXTRA[D['n']]; D['cerca'] = e['cerca']; D['fonti'] = e['fonti']
     if 'pianta' in e:
         pp = dict(e['pianta']); pp['in'] = pp.pop('in_'); D['pianta'] = pp
-    D['foto'] = {}; D['audio'] = {}
+    D['foto'] = {}
+    # Audio di Francesca: compare solo quando il file esiste (<tappa>/audio/<tappa>-<n>.mp3)
+    D['audio'] = {c['id']: 'audio/%s-%d.mp3' % (D['slug'], k) for k, c in enumerate(D['capitoli'], 1)
+                  if os.path.exists(os.path.join(out, D['slug'], 'audio', '%s-%d.mp3' % (D['slug'], k)))}
     D['musica'] = {c['id']: c['musica'] for c in D['capitoli'] if c.get('musica', {}).get('src')}
     for f in FOTO:
         if f['tappa'] != D['slug']: continue
