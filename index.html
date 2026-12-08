@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="it"><head>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Cammino Sonoro di Salisburgo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Salisburgo. Pagina iniziale, stile «Partitura» (dalla guida di Linz): sfondo chiaro fisso, oro e nero */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1d1b19;--soft:#5e554d;--gold:#b08a3e;--gold2:#d9b45e;--goldtx:#7a5f26;--panel:#faf6ee;--line:#eee3cf}
+*{box-sizing:border-box;min-width:0}
+html{font-size:19px}
+body{background:var(--bg);color:var(--ink);font:1rem/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
+.serif,h1,h3{font-family:"Cormorant Garamond",Georgia,serif;margin:0;line-height:1}
+button{font:inherit;cursor:pointer}
+.top{text-align:center;padding-top:calc(22px + env(safe-area-inset-top,0px))}
+.k{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{font-size:3.6rem;margin-top:8px}
+h1 span{display:block;font-size:1.35rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.eq{display:flex;gap:5px;justify-content:center;align-items:flex-end;height:34px;margin:14px 0 2px}
+.eq i{width:6px;border-radius:3px;background:var(--gold);height:30%;animation:eq 1.1s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.7s}.eq i:nth-child(4){animation-delay:-.1s}.eq i:nth-child(5){animation-delay:-.5s}.eq i:nth-child(6){animation-delay:-.9s}.eq i:nth-child(7){animation-delay:-.2s}
+@keyframes eq{to{height:100%}}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none;height:60%}}
+.sub{color:var(--soft);font-size:.9rem;margin:8px 0 0}
+.go{display:block;margin:16px 0 0;background:var(--ink);color:#fff;border-radius:18px;padding:17px;font-size:1.1rem;font-weight:700;text-align:center;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.go span{color:var(--gold2)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chip{background:var(--panel);border:1px solid #e6dac3;border-radius:99px;padding:9px 14px;font-size:.8rem;color:var(--soft)}
+.chip.ok{color:#2f6b3a;border-color:#bcd9c1;background:#f1f8f2}
+.hint{background:var(--panel);border-radius:14px;padding:10px 14px;font-size:.85rem;margin-top:10px}
+.hint[hidden],.off[hidden]{display:none}
+.card{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.card h3{font-size:1.4rem}
+.card p{margin:8px 0 0;font-size:.92rem}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btns button,.btns a{flex:1;text-align:center;border-radius:12px;padding:11px 6px;font-weight:700;font-size:.85rem;text-decoration:none;min-height:48px}
+.b1{background:var(--gold);color:#fff;border:0}.b2{background:#fff;border:1.5px solid var(--gold);color:var(--goldtx)}
+.map #mapW{margin-top:10px}.dv{margin-top:10px;width:100%;min-height:48px;border-radius:12px;background:#fff;border:1.5px solid var(--gold);color:var(--goldtx);font-weight:700}
+.map .msg{font-size:.85rem;color:var(--soft)}
+.line{position:relative;margin:24px 0 0;padding-left:36px;list-style:none}
+.line:before{content:"";position:absolute;left:14px;top:12px;bottom:12px;width:3px;background:repeating-linear-gradient(var(--gold) 0 10px,transparent 10px 18px)}
+.line li{position:relative;margin-bottom:18px}
+.line .n{position:absolute;left:-36px;top:14px;width:31px;height:31px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700;border:3px solid #fff;box-shadow:0 0 0 2px var(--gold)}
+.line a,.line .x{display:block;color:inherit;text-decoration:none}
+.ph{height:150px;border-radius:18px;background:#2a2622 center/cover;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:12px 14px;color:#fff;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.65rem;font-weight:700;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.x .ph{background:linear-gradient(135deg,#3a332c,#1d1b19);height:96px}
+.ph em{font:700 .7rem "Atkinson Hyperlegible",sans-serif;font-style:normal;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 10px;text-shadow:none;white-space:nowrap}
+.line small{display:block;color:var(--soft);font-size:.8rem;margin:6px 4px 0}
+.line .pr .n{background:var(--gold)}
+.vpl{display:flex;gap:12px;align-items:center}.vpl img{height:34px;width:auto;background:#fff;border-radius:8px;padding:4px 8px;flex:none}.vp{align-items:center!important}.vp img{height:34px;width:auto;background:#fff;border-radius:8px;padding:4px 8px}
+.pr .ph{background:var(--panel);color:var(--ink);text-shadow:none;height:auto;border:1px solid var(--line);font-size:1.3rem}
+footer{color:var(--soft);font-size:.8rem;text-align:center;padding:18px 0 40px}
+.off{margin-top:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.off button{display:block;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:700}
+.off button.sm{display:inline;width:auto;min-height:0;background:none;color:var(--soft);text-decoration:underline;font-weight:600;padding:6px 0}
+.off p{margin:6px 0 0;font-size:.85rem}.off .ok{font-weight:700;margin:0}
+.off .barra{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}.off .barra i{display:block;height:100%;width:0;background:var(--gold)}
+.me[hidden]{display:none}
+.leg{font-size:.8rem!important;color:var(--soft)}
+</style>
+</head><body>
+<div class="wrap">
+<header class="top"><div class="k">La guida del gruppo · martedì a Salisburgo</div>
+<h1>Salisburgo<span>Cammino Sonoro</span></h1>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="sub">Cinque tappe a piedi nel centro, circa 2 km, dal giardino di Mirabell all'abbazia di San Pietro.</p></header>
+<a class="go" id="go" href="#tappe"><span>▶</span> Inizia</a>
+<div class="chips"><button class="chip" id="cufB">🎧 Con gli auricolari</button><button class="chip" id="offB" hidden>⬇ Salva sul telefono</button></div>
+<p class="hint" id="cufT" hidden>Per ascoltare i racconti servono cuffie o auricolari collegati al telefono: così sentite bene anche in piazza, senza disturbare.</p>
+<div class="off" id="off" hidden></div>
+<section class="card"><h3>Perché «Cammino Sonoro»</h3>
+<div class="btns"><button class="b1" id="camP">▶ Ascolta · 30 s</button><button class="b2" id="camL">📖 Leggi</button></div>
+<p id="camT" hidden>Salisburgo è la città di Mozart. Qui nacque, qui fu battezzato, qui suonò l'organo del Duomo, e qui fece cantare la sua Messa in do minore alla moglie Constanze. Ma prima di Mozart ci sono milletrecento anni di monaci, vescovi e principi, e una città costruita per essere guardata. Per questo la visitiamo così: camminando e ascoltando.</p>
+<audio id="camA" preload="none" src="audio/cammino-sonoro.mp3"></audio></section>
+<section class="card map"><h3>La mappa</h3><p>Toccate uno spillo e poi «Apri la tappa». Con due dita ingrandite la mappa.</p><p class="leg">🚻 bagno pubblico · ♿ accessibile in carrozzina · € a pagamento</p><div id="mapW"></div>
+<button class="dv" id="mapG">📍 Dove sono io?</button><p class="msg" id="mapM" hidden></p></section>
+<ol class="line" id="tappe"></ol>
+<section class="card vpc"><h3>🍴 Il pranzo</h3><p>Mensa NAWI dell'Università, Hellbrunner Straße 34</p></section>
+<footer>Per qualsiasi problema scrivete nel gruppo WhatsApp della gita.</footer>
+</div>
+<script src="mappa-dati.js?v=1"></script>
+<script src="mappa.js?v=1"></script>
+<script>
+/* le tappe: url vuoto = pagina non ancora pronta */
+const T=[
+ {n:1,nome:'Mirabell',sub:'Il palazzo di Salome',min:2,url:'mirabell/'},
+ {n:2,nome:'Makartplatz e ponte Marko Feingold',sub:'Il fiume e la memoria',min:2,url:'makartplatz/'},
+ {n:3,nome:'Getreidegasse e Universitätsplatz',sub:'La casa gialla',min:2,url:'getreidegasse/'},
+ {n:4,nome:'Residenzplatz e Duomo',sub:'Dove fu battezzato Mozart',min:4,url:'duomo/'},
+ {n:5,nome:'St. Peter',sub:'Dove tutto è cominciato',min:3,url:'stpeter/'}];
+const FOTO={1:'mirabell/foto/pegaso.jpg',2:'makartplatz/foto/ponte.jpg',3:'getreidegasse/foto/casa-natale.jpg',4:'duomo/foto/facciata.jpg',5:'stpeter/foto/cimitero.jpg'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+$('tappe').innerHTML=T.map(t=>{const f=FOTO[t.n];
+ const ph=`<div class="ph" ${f?`style="background-image:linear-gradient(transparent 40%,rgba(0,0,0,.6)),url(${f})"`:''}><span>${esc(t.nome)}</span>${t.url?'':'<em>in preparazione</em>'}</div><small>${esc(t.sub)} · circa ${t.min} min</small>`;
+ return `<li id="t${t.n}"><span class="n">${t.n}</span>${t.url?`<a href="${t.url}">${ph}</a>`:`<div class="x">${ph}</div>`}</li>`}).join('');
+$('go').href='#tappe';
+$('cufB').onclick=()=>{$('cufT').hidden=!$('cufT').hidden};
+$('camL').onclick=()=>{const p=$('camT');p.hidden=!p.hidden;$('camL').textContent=p.hidden?'📖 Leggi':'✕ Chiudi il testo'};
+$('camP').onclick=()=>{const a=$('camA');if(a.paused){a.play();$('camP').textContent='❚❚ Pausa'}else{a.pause();$('camP').textContent='▶ Ascolta · 30 s'}};
+$('camA').onended=()=>{$('camP').textContent='▶ Ascolta · 30 s'};
+/* mappa con gli spilli e punto blu (mappa.js) */
+disegnaMappa($('mapW'),'');
+$('mapG').onclick=()=>dovesono($('mapW'),t=>{const m=$('mapM');m.hidden=false;m.textContent=t});
+/* SCARICA LA GUIDA: con il wifi si salva tutto sul telefono (cache "salisburgo-guida", servita da sw.js) */
+{
+const box=document.getElementById('off'),ob=document.getElementById('offB'),CN='salisburgo-guida';
+const ok=('serviceWorker' in navigator)&&('caches' in window)&&window.isSecureContext&&/^https?:$/.test(location.protocol);
+const abs=(base,f)=>new URL(f,new URL(base,location.href)).href;
+/* l'elenco dei file di una tappa si ricava dalla sua pagina e dal suo dati.js */
+const tappa=async dir=>{const s=new Set([abs(dir,'./'),abs(dir,'index.html')]);
+ const html=await (await fetch(dir+'index.html',{cache:'reload'})).text();const src=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
+ src.forEach(x=>s.add(abs(dir,x)));const w={};const d=src.find(x=>/^dati\.js/.test(x));
+ if(d){new Function('window',await (await fetch(dir+d,{cache:'reload'})).text())(w);const D=w.DOM||{};
+  Object.values(D.audio||{}).forEach(a=>s.add(abs(dir,a)));Object.values(D.musica||{}).forEach(m=>s.add(abs(dir,m.src)));
+  Object.values(D.foto||{}).forEach(f=>s.add(abs(dir,f.src)));if(D.mappa)s.add(abs(dir,D.mappa.img))}
+ return s};
+const list=async()=>{const s=new Set([abs('./','./'),abs('./','index.html'),abs('./','mappa.js?v=1'),abs('./','mappa-dati.js?v=1'),abs('./','mappa/mappa-v1.svg'),abs('./','tappa.js?v=3')]);
+ for(const t of T.filter(t=>t.url)){(await tappa(t.url)).forEach(x=>s.add(x))}
+ document.querySelectorAll('audio[src],img[src]').forEach(x=>s.add(x.src));return [...s]};
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const nota=ios?'<p>Su iPhone scaricatela pochi giorni prima della gita: dopo molti giorni senza aprirla, il telefono può cancellarla.</p>':'';
+const view=(st,x)=>{
+ if(st==='no')box.innerHTML='<button id="offGo">📥 Scarica la guida sul telefono</button><p>Fatelo con il wifi, per esempio in albergo. Poi la guida funziona anche senza internet, con audio e foto.</p>';
+ if(st==='run')box.innerHTML=`<p class="ok">📥 Scarico la guida… ${x.i} di ${x.n}</p><div class="barra"><i style="width:${Math.round(x.i/x.n*100)}%"></i></div><p>Lasciate la pagina aperta fino alla fine.</p>`;
+ if(st==='si'){ob.textContent='✓ Salvata sul telefono';ob.classList.add('ok')}else{ob.textContent='⬇ Salva sul telefono';ob.classList.remove('ok')}
+ if(st==='si')box.innerHTML=`<p class="ok">✓ Guida scaricata: funziona anche senza internet.</p>${nota}<button class="sm" id="offGo">Scarica di nuovo</button>`;
+ if(st==='err')box.innerHTML='<p class="ok">Download non completato.</p><p>Controllate di essere collegati al wifi e riprovate.</p><button id="offGo">Riprova</button>';
+ const b=document.getElementById('offGo');if(b)b.onclick=get};
+const check=async()=>{try{const L=await list(),c=await caches.open(CN);for(const f of L){if(!(await c.match(f)))return view('no')}view('si')}catch(e){view('no')}};
+const get=async()=>{view('run',{i:0,n:1});try{const L=await list(),c=await caches.open(CN);let i=0;view('run',{i,n:L.length});
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  for(const f of L){const r=await fetch(f,{cache:'reload'});if(!r.ok)throw new Error(f);await c.put(f,r);i++;view('run',{i,n:L.length})}
+  view('si')}catch(e){view('err')}};
+ob.onclick=()=>{box.hidden=!box.hidden};
+if(ok)navigator.serviceWorker.register('sw.js',{scope:'./'}).then(()=>{ob.hidden=false;view('no');check()}).catch(()=>{});
+}
+</script>
+</body></html>

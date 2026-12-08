@@ -1,0 +1,134 @@
+[
+ {
+  "tappa": "mirabell",
+  "nome": "copertina",
+  "file": "pegaso.jpg",
+  "cap": "Il giardino di Mirabell con la fontana di Pegaso.",
+  "autore": "ManfredK",
+  "licenza": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Mirabellgarten_Pegasus_2021.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Salzburg_Mirabellgarten_Pegasus_2021.jpg/1280px-Salzburg_Mirabellgarten_Pegasus_2021.jpg"
+ },
+ {
+  "tappa": "makartplatz",
+  "nome": "copertina",
+  "file": "ponte.jpg",
+  "cap": "Il ponte Marko Feingold sul Salzach.",
+  "autore": "Flocci Nivis",
+  "licenza": "CC BY 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:20230610_Marko-Feingold-Steg.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/20230610_Marko-Feingold-Steg.jpg/1280px-20230610_Marko-Feingold-Steg.jpg"
+ },
+ {
+  "tappa": "makartplatz",
+  "nome": "c1",
+  "file": "wohnhaus.jpg",
+  "cap": "La casa dei Mozart nella Makartplatz.",
+  "autore": "Peter g at szg",
+  "licenza": "CC BY-SA 3.0 AT",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+  "link": "https://commons.wikimedia.org/wiki/File:Mozarts_Wohnhaus_Makartplatz_8.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Mozarts_Wohnhaus_Makartplatz_8.jpg/1280px-Mozarts_Wohnhaus_Makartplatz_8.jpg"
+ },
+ {
+  "tappa": "getreidegasse",
+  "nome": "copertina",
+  "file": "casa-natale.jpg",
+  "cap": "La casa natale di Mozart, Getreidegasse 9.",
+  "autore": "Immanuel Giel",
+  "licenza": "Pubblico dominio",
+  "licUrl": "",
+  "link": "https://commons.wikimedia.org/wiki/File:Mozart-Geburtshaus_02.JPG",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Mozart-Geburtshaus_02.JPG/1280px-Mozart-Geburtshaus_02.JPG"
+ },
+ {
+  "tappa": "getreidegasse",
+  "nome": "c4",
+  "file": "kollegienkirche.jpg",
+  "cap": "La Kollegienkirche nella Universitätsplatz.",
+  "autore": "Clemens Stockner",
+  "licenza": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Kollegienkirche_09.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Salzburg_Kollegienkirche_09.jpg/1280px-Salzburg_Kollegienkirche_09.jpg"
+ },
+ {
+  "tappa": "duomo",
+  "nome": "copertina",
+  "file": "facciata.jpg",
+  "cap": "La facciata del Duomo.",
+  "autore": "Uoaei1",
+  "licenza": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Dom_Fassade_02.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Salzburg_Dom_Fassade_02.jpg/1280px-Salzburg_Dom_Fassade_02.jpg"
+ },
+ {
+  "tappa": "duomo",
+  "nome": "c1",
+  "file": "fontana.jpg",
+  "cap": "La fontana della Residenzplatz.",
+  "autore": "Isiwal",
+  "licenza": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Residenzbrunnen_und_Glockenspiel-1906-2.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Salzburg_Residenzbrunnen_und_Glockenspiel-1906-2.jpg/1280px-Salzburg_Residenzbrunnen_und_Glockenspiel-1906-2.jpg"
+ },
+ {
+  "tappa": "duomo",
+  "nome": "c4",
+  "file": "fonte.jpg",
+  "cap": "Il fonte battesimale dove fu battezzato Mozart.",
+  "autore": "Uoaei1",
+  "licenza": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Dom_Taufbecken_01.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Salzburg_Dom_Taufbecken_01.jpg/1280px-Salzburg_Dom_Taufbecken_01.jpg"
+ },
+ {
+  "tappa": "stpeter",
+  "nome": "copertina",
+  "file": "cimitero.jpg",
+  "cap": "Il cimitero di St. Peter e le catacombe nella roccia.",
+  "autore": "Isiwal",
+  "licenza": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Petersfriedhof_mit_Katakomben-4295.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Salzburg_Petersfriedhof_mit_Katakomben-4295.jpg/1280px-Salzburg_Petersfriedhof_mit_Katakomben-4295.jpg"
+ },
+ {
+  "tappa": "stpeter",
+  "nome": "c2",
+  "file": "interno.jpg",
+  "cap": "Il soffitto rococò della chiesa di St. Peter.",
+  "autore": "Zairon",
+  "licenza": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Erzabtei_St._Peter_Innen_Decke.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Salzburg_Erzabtei_St._Peter_Innen_Decke.jpg/1280px-Salzburg_Erzabtei_St._Peter_Innen_Decke.jpg"
+ },
+ {
+  "tappa": "duomo",
+  "nome": "ieri",
+  "file": "cupola-1944.jpg",
+  "cap": "Il Duomo con la cupola distrutta, 1944-45.",
+  "autore": "Archiv der Erzdiözese Salzburg (credito da confermare)",
+  "licenza": "Uso concesso all'Archivio (da confermare per iscritto)",
+  "licUrl": "",
+  "link": "https://www.domquartier.at/wp-content/uploads/2019/12/Ins-Herz-getroffen.pdf",
+  "url": ""
+ },
+ {
+  "tappa": "duomo",
+  "nome": "oggi",
+  "file": "duomo-oggi.jpg",
+  "cap": "Il Duomo oggi, visto dalla Fortezza (foto ritagliata).",
+  "autore": "Sven Teschke",
+  "licenza": "CC BY-SA 3.0 DE",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "link": "https://commons.wikimedia.org/wiki/File:2017-02-19-Panorama-Salzburg--Dom-0998-1000.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/2017-02-19-Panorama-Salzburg--Dom-0998-1000.jpg/1280px-2017-02-19-Panorama-Salzburg--Dom-0998-1000.jpg"
+ }
+]

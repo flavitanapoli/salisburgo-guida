@@ -1,0 +1,27 @@
+# Scarica le foto elencate in strumenti/foto.json (Wikimedia Commons) e le salva nel repository.
+# Si avvia a mano: GitHub > Actions > "Scarica le foto" > Run workflow.
+name: Scarica le foto
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scarica
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          for f in json.load(open('strumenti/foto.json', encoding='utf-8')):
+              d = os.path.join(f['tappa'], 'foto'); os.makedirs(d, exist_ok=True)
+              out = os.path.join(d, f['file'])
+              if os.path.exists(out) or not f['url']: continue
+              req = urllib.request.Request(f['url'], headers={'User-Agent': 'guida-audio-salisburgo/1.0 (sito di una gita parrocchiale)'})
+              open(out, 'wb').write(urllib.request.urlopen(req, timeout=60).read())
+              print('ok', out)
+          PY
+      - name: Salva
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add */foto/*.jpg && git commit -m "Foto da Wikimedia Commons" && git push || echo "niente di nuovo"
