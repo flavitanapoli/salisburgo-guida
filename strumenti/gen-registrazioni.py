@@ -10,12 +10,14 @@ def durata(t):
 idx = open(os.path.join(site, 'index.html'), encoding='utf-8').read()
 m = re.search(r'<p id="camT"[^>]*>(.*?)</p>', idx, re.S)
 intro = [html.unescape(re.sub(r'<[^>]+>', '', m[1])).strip()]
-tracce = [dict(file='cammino-sonoro.mp3', dove='Pagina iniziale', titolo='Perché Cammino Sonoro', testo=intro)]
+tracce = [dict(file='cammino-sonoro.mp3', dove='Pagina iniziale', titolo='Benvenuti a Salisburgo', testo=intro)]
 for s in SLUG:
     t = open(os.path.join(site, s, 'dati.js'), encoding='utf-8').read()
     D = json.loads(t[t.index('{'):t.rindex('}') + 1])
     for k, c in enumerate(D['capitoli'], 1):
         tracce.append(dict(file='%s-%d.mp3' % (s, k), dove='Tappa %d · %s, capitolo %d di %d' % (D['n'], D['titolo'], k, len(D['capitoli'])), titolo=c['titolo'], testo=c['testo']))
+        if c.get('apr'):
+            tracce.append(dict(file='%s-%s.mp3' % (s, c['apr']['nome']), dove='Tappa %d · %s, capitolo %d, approfondimento facoltativo' % (D['n'], D['titolo'], k), titolo=c['apr']['titolo'], testo=c['apr']['testo']))
 tot = 0
 righe = ['CAMMINO SONORO DI SALISBURGO · TESTI DA REGISTRARE', '',
  'Qui ci sono tutti i testi della guida, %d tracce.' % len(tracce),
