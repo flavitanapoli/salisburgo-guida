@@ -69,7 +69,7 @@ window.DOM={
     "Ora siete sotto la cupola, a settantuno metri da terra. I suoi affreschi, su due giri, raccontano storie dell'Antico Testamento, che rispondono alla Passione della navata. Ma questa cupola non è quella originale. Il 16 ottobre 1944, durante il primo bombardamento della città, crollò dentro la chiesa. Il restauro finì solo nel 1959.",
     "Guardate i quattro grandi pilastri intorno a voi: su ciascuno c'è un organo. Nel Seicento la musica qui arrivava da più punti insieme, con cori e strumenti che si rispondevano da una parte all'altra della chiesa. Con il grande organo sopra l'ingresso e gli altri, gli organi del Duomo sono sette."
    ],
-   "foto": null,
+   "foto": "c5",
    "prima": {
     "pair": true,
     "old": {
@@ -228,6 +228,14 @@ window.DOM={
    "licenza": "CC BY-SA 4.0",
    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Dom_St._Virgil_%26_Rupert_Innen_Hochaltar_6.jpg"
+  },
+  "c5": {
+   "src": "foto/cupola-organi.jpg",
+   "cap": "Sotto la cupola: due dei quattro organi sui pilastri.",
+   "autore": "Arne Müseler",
+   "licenza": "CC BY-SA 3.0 DE",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "link": "https://commons.wikimedia.org/wiki/File:Dom_8.jpg"
   }
  },
  "audio": {
