@@ -6,7 +6,7 @@ window.DOM={
  "titolo": "Residenzplatz e Duomo",
  "sottotitolo": "Dove fu battezzato Mozart",
  "ritrovo": "nella Residenzplatz, accanto alla grande fontana; poi nella piazza del Duomo e dentro la chiesa",
- "durata": "circa 4 minuti di racconto",
+ "durata": "circa 6 minuti di racconto",
  "capitoli": [
   {
    "id": "c1",
@@ -37,8 +37,31 @@ window.DOM={
    "min": 1,
    "testo": [
     "Entrate. Qui c'è una cattedrale dal 774, quando il vescovo Virgilio, un monaco venuto dall'Irlanda, dedicò la prima. Nel 1598 il vecchio duomo era gravemente danneggiato, e Wolf Dietrich lo fece demolire.",
-    "La chiesa che vedete la disegnò un architetto italiano, Santino Solari, e fu consacrata nel settembre del 1628. È tra le prime grandi chiese barocche a nord delle Alpi: luce, stucchi bianchi, spazio. Contate gli organi, se ci riuscite: in tutto sono sette. La cupola sale a settantuno metri, le torri della facciata a settantotto, e la chiesa può accogliere quasi ottomila persone, per lo più in piedi. Sotto i vostri piedi c'è la cripta, con le tombe degli arcivescovi: ci si scende per una scala.",
-    "Alzate gli occhi alla cupola. Non è quella originale. Il 16 ottobre 1944, durante il primo bombardamento della città, crollò dentro la chiesa. Il restauro finì solo nel 1959."
+    "La chiesa che vedete la disegnò un architetto italiano, Santino Solari, e fu consacrata nel settembre del 1628. È tra le prime grandi chiese barocche a nord delle Alpi: luce, stucchi bianchi, spazio. Le torri della facciata salgono a settantotto metri, e la chiesa può accogliere quasi ottomila persone, per lo più in piedi. Sotto i vostri piedi c'è la cripta, con le tombe degli arcivescovi: ci si scende per una scala.",
+    "Prima di salire verso l'altare, fermiamoci qui vicino, sulla sinistra."
+   ],
+   "foto": "c3"
+  },
+  {
+   "id": "c4",
+   "titolo": "Il fonte di Mozart",
+   "min": 1,
+   "testo": [
+    "Cercate la prima cappella a sinistra, dedicata al Battesimo di Gesù. Lì c'è il fonte battesimale: una vasca di bronzo che un maestro di nome Heinrich fuse nel 1321, appoggiata su leoni ancora più antichi, del secolo dodicesimo.",
+    "Il 28 gennaio 1756, il giorno dopo la nascita nella casa gialla, qui fu battezzato un bambino dai nomi lunghissimi: Joannes Chrysostomus Wolfgangus Theophilus. Il padre, Leopold, suonava il violino nell'orchestra dell'arcivescovo. Theophilus in greco vuol dire «amato da Dio». In latino diventerà Amadeus.",
+    "Allo stesso fonte fu battezzato anche Joseph Mohr, che anni dopo scrisse le parole di «Stille Nacht», il nostro «Astro del ciel».",
+    "Ora risalite la navata fino al centro della chiesa, sotto la cupola. Camminando, alzate gli occhi al soffitto."
+   ],
+   "foto": "c4"
+  },
+  {
+   "id": "c5",
+   "titolo": "Sotto la cupola",
+   "min": 1,
+   "testo": [
+    "Il soffitto che avete percorso racconta la Passione di Gesù, scena dopo scena, fino alla croce. Lo dipinse con i suoi aiuti un altro italiano, il fiorentino Donato Mascagni, che era anche frate.",
+    "Ora siete sotto la cupola, a settantuno metri da terra. I suoi affreschi, su due giri, raccontano storie dell'Antico Testamento, che rispondono alla Passione della navata. Ma questa cupola non è quella originale. Il 16 ottobre 1944, durante il primo bombardamento della città, crollò dentro la chiesa. Il restauro finì solo nel 1959.",
+    "Guardate i quattro grandi pilastri intorno a voi: su ciascuno c'è un organo. Nel Seicento la musica qui arrivava da più punti insieme, con cori e strumenti che si rispondevano da una parte all'altra della chiesa. Con il grande organo sopra l'ingresso e gli altri, gli organi del Duomo sono sette."
    ],
    "foto": null,
    "prima": {
@@ -65,17 +88,15 @@ window.DOM={
    }
   },
   {
-   "id": "c4",
-   "titolo": "Il fonte di Mozart",
+   "id": "c6",
+   "titolo": "L'altare e l'organista",
    "min": 1,
    "testo": [
-    "Cercate ora la prima cappella a sinistra, dedicata al Battesimo di Gesù. Lì c'è il fonte battesimale: una vasca di bronzo che un maestro di nome Heinrich fuse nel 1321, appoggiata su leoni ancora più antichi, del secolo dodicesimo.",
-    "Il 28 gennaio 1756, il giorno dopo la nascita nella casa gialla, qui fu battezzato un bambino dai nomi lunghissimi: Joannes Chrysostomus Wolfgangus Theophilus. Il padre, Leopold, suonava il violino nell'orchestra dell'arcivescovo. Theophilus in greco vuol dire «amato da Dio». In latino diventerà Amadeus.",
-    "Allo stesso fonte fu battezzato anche Joseph Mohr, che anni dopo scrisse le parole di «Stille Nacht», il nostro «Astro del ciel».",
-    "Mozart tornò in questa chiesa da adulto, come organista di corte, intorno al 1779. Per la liturgia scrisse brevi sonate da chiesa, da suonare tra le letture. Ma Salisburgo gli stava stretta: nel 1781 ruppe con l'arcivescovo e partì per Vienna.",
+    "Davanti a voi c'è l'altare maggiore, del 1628, l'anno della consacrazione. La pala è dello stesso Mascagni e mostra Cristo risorto: il racconto del soffitto, cominciato con la Passione, finisce qui, con la Risurrezione.",
+    "Mozart conosceva bene questo spazio. Nel 1779 diventò organista di corte e del Duomo. Per la liturgia scrisse brevi sonate da chiesa, da suonare tra le letture. Ma Salisburgo gli stava stretta: nel 1781 ruppe con l'arcivescovo e partì per Vienna.",
     "Usciamo ora verso l'abbazia di San Pietro, l'ultima tappa."
    ],
-   "foto": "c4"
+   "foto": "c6"
   }
  ],
  "cerca": [
@@ -108,24 +129,31 @@ window.DOM={
   "punti": [
    {
     "n": 1,
-    "cap": "c2",
-    "nome": "Le porte di bronzo",
+    "cap": "c3",
+    "nome": "L'ingresso",
     "x": 100,
     "y": 262
    },
    {
     "n": 2,
-    "cap": "c3",
+    "cap": "c4",
+    "nome": "Il fonte battesimale",
+    "x": 61,
+    "y": 257
+   },
+   {
+    "n": 3,
+    "cap": "c5",
     "nome": "La cupola",
     "x": 100,
     "y": 130
    },
    {
-    "n": 3,
-    "cap": "c4",
-    "nome": "Il fonte battesimale",
-    "x": 61,
-    "y": 257
+    "n": 4,
+    "cap": "c6",
+    "nome": "L'altare maggiore",
+    "x": 100,
+    "y": 86
    }
   ],
   "in": "c3"
@@ -178,6 +206,22 @@ window.DOM={
    "licenza": "CC BY-SA 4.0",
    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Domplatz_Mariens%C3%A4ule_1.jpg"
+  },
+  "c3": {
+   "src": "foto/navata.jpg",
+   "cap": "La navata del Duomo vista dall'ingresso.",
+   "autore": "Diego Delso",
+   "licenza": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Catedral_de_Salzburgo,_Salzburgo,_Austria,_2019-05-19,_DD_08.jpg"
+  },
+  "c6": {
+   "src": "foto/altare.jpg",
+   "cap": "L'altare maggiore con la pala della Risurrezione.",
+   "autore": "Zairon",
+   "licenza": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Dom_St._Virgil_%26_Rupert_Innen_Hochaltar_6.jpg"
   }
  },
  "audio": {
