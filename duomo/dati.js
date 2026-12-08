@@ -52,7 +52,13 @@ window.DOM={
     "Allo stesso fonte fu battezzato anche Joseph Mohr, che anni dopo scrisse le parole di «Stille Nacht», il nostro «Astro del ciel».",
     "Ora risalite la navata fino al centro della chiesa, sotto la cupola. Camminando, alzate gli occhi al soffitto."
    ],
-   "foto": "c4"
+   "foto": "c4",
+   "musica": {
+    "titolo": "«Astro del ciel», la melodia a campane",
+    "testo": "La melodia di Franz Xaver Gruber, del 1818, suonata come un carillon di campane.",
+    "src": "audio/astro-del-ciel-campane.mp3",
+    "cred": "Melodia di F. X. Gruber (1818), pubblico dominio. Versione a campane creata per questa guida."
+   }
   },
   {
    "id": "c5",
@@ -232,7 +238,14 @@ window.DOM={
   "c5": "audio/duomo-5.mp3",
   "c6": "audio/duomo-6.mp3"
  },
- "musica": {},
+ "musica": {
+  "c4": {
+   "titolo": "«Astro del ciel», la melodia a campane",
+   "testo": "La melodia di Franz Xaver Gruber, del 1818, suonata come un carillon di campane.",
+   "src": "audio/astro-del-ciel-campane.mp3",
+   "cred": "Melodia di F. X. Gruber (1818), pubblico dominio. Versione a campane creata per questa guida."
+  }
+ },
  "dopo": {
   "n": 5,
   "nome": "St. Peter",
