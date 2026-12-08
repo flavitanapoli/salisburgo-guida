@@ -12,14 +12,21 @@ jobs:
       - name: Scarica
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request
+          import json, os, time, urllib.request, urllib.error
           for f in json.load(open('strumenti/foto.json', encoding='utf-8')):
               d = os.path.join(f['tappa'], 'foto'); os.makedirs(d, exist_ok=True)
               out = os.path.join(d, f['file'])
               if os.path.exists(out) or not f['url']: continue
               req = urllib.request.Request(f['url'], headers={'User-Agent': 'guida-audio-salisburgo/1.0 (sito di una gita parrocchiale)'})
-              open(out, 'wb').write(urllib.request.urlopen(req, timeout=60).read())
-              print('ok', out)
+              for tentativo in range(6):
+                  try:
+                      dati = urllib.request.urlopen(req, timeout=60).read()
+                      open(out, 'wb').write(dati); print('ok', out); break
+                  except urllib.error.HTTPError as e:
+                      if e.code != 429: print('ERRORE', e.code, out); break
+                      attesa = int(e.headers.get('Retry-After') or 0) or 15 * (tentativo + 1)
+                      print('troppe richieste, aspetto', attesa, 's'); time.sleep(attesa)
+              time.sleep(5)
           PY
       - name: Salva
         run: |
