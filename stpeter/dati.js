@@ -54,6 +54,12 @@ window.DOM={
      "Nell'aprile del 1787 seppe che il padre era gravemente malato, e gli scrisse una lettera rimasta famosa. Gli diceva che la morte, a guardarla bene, è la vera meta della nostra vita; che da qualche anno ne aveva fatto un'amica, e che la sua immagine non lo spaventava più, anzi gli dava pace e conforto. Leopold morì poche settimane dopo. Quella lettera oggi è tornata qui: la custodisce la Fondazione Mozarteum.",
      "Negli ultimi mesi di vita scrisse due delle sue pagine sacre più amate, l'«Ave verum corpus» e il Requiem, che la morte gli impedì di finire."
     ],
+    "musica": {
+     "titolo": "«Ave verum corpus»",
+     "testo": "Mozart lo scrisse nel giugno 1791, meno di sei mesi prima di morire.",
+     "src": "audio/mozart-ave-verum.mp3",
+     "cred": "Registrazione: coro e orchestra di Senftenberg (2008), caricata da Ssolbergj su Wikimedia Commons, CC BY-SA 3.0."
+    },
     "src": ""
    }
   },
@@ -142,6 +148,12 @@ window.DOM={
    "testo": "Le parti di soprano Mozart le scrisse per la voce di Constanze.",
    "src": "audio/mozart-et-incarnatus-breve.mp3",
    "cred": "Registrazione: St Matthew's Concert Choir e West London Sinfonia (2011), da IMSLP, pubblico dominio (CC0)."
+  },
+  "c3-apr": {
+   "titolo": "«Ave verum corpus»",
+   "testo": "Mozart lo scrisse nel giugno 1791, meno di sei mesi prima di morire.",
+   "src": "audio/mozart-ave-verum.mp3",
+   "cred": "Registrazione: coro e orchestra di Senftenberg (2008), caricata da Ssolbergj su Wikimedia Commons, CC BY-SA 3.0."
   }
  },
  "dopo": {

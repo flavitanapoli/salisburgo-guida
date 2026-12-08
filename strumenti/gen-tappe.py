@@ -19,9 +19,9 @@ EXTRA = {
  5: dict(cerca=['L\'antica tomba di san Ruperto vicino all\'altare', 'Le croci di ferro battuto nel cimitero', 'Le aperture delle catacombe nella roccia'],
          fonti=[['Wikipedia, St Peter\'s Abbey', 'https://en.wikipedia.org/wiki/Saint_Peter%27s_Abbey,_Salzburg'], ['salzburg.info, St. Peter, cimitero e catacombe', 'https://www.salzburg.info/de/sehenswertes/kirchen-friedhoefe/erzabtei-st-peter-friedhof-katakomben'], ['Wikipedia, Grande Messa in do minore', 'https://en.wikipedia.org/wiki/K._427']]),
 }
-MUSICA = {'Astro del ciel': dict(titolo='«Astro del ciel», la melodia a campane', testo='La melodia di Franz Xaver Gruber, del 1818, suonata come un carillon di campane.', src='audio/astro-del-ciel-campane.mp3', cred='Melodia di F. X. Gruber (1818), pubblico dominio. Versione a campane creata per questa guida.'), 'Grande Messa in do minore': dict(titolo='«Et incarnatus est», dalla Grande Messa in do minore (i primi 4 minuti)', testo='Le parti di soprano Mozart le scrisse per la voce di Constanze.', src='audio/mozart-et-incarnatus-breve.mp3', cred='Registrazione: St Matthew\'s Concert Choir e West London Sinfonia (2011), da IMSLP, pubblico dominio (CC0).')}
+MUSICA = {'Astro del ciel': dict(titolo='«Astro del ciel», la melodia a campane', testo='La melodia di Franz Xaver Gruber, del 1818, suonata come un carillon di campane.', src='audio/astro-del-ciel-campane.mp3', cred='Melodia di F. X. Gruber (1818), pubblico dominio. Versione a campane creata per questa guida.'), 'Grande Messa in do minore': dict(titolo='«Et incarnatus est», dalla Grande Messa in do minore (i primi 4 minuti)', testo='Le parti di soprano Mozart le scrisse per la voce di Constanze.', src='audio/mozart-et-incarnatus-breve.mp3', cred='Registrazione: St Matthew\'s Concert Choir e West London Sinfonia (2011), da IMSLP, pubblico dominio (CC0).'), 'Ave verum': dict(titolo='«Ave verum corpus»', testo='Mozart lo scrisse nel giugno 1791, meno di sei mesi prima di morire.', src='audio/mozart-ave-verum.mp3', cred='Registrazione: coro e orchestra di Senftenberg (2008), caricata da Ssolbergj su Wikimedia Commons, CC BY-SA 3.0.')}
 # Versioni dei file: aumentale quando cambiano, così i telefoni scaricano quelli nuovi.
-DATI_V, TAPPA_V = 21, 6
+DATI_V, TAPPA_V = 22, 7
 txt = open(src, encoding='utf-8').read()
 parti = re.split(r'\n# Tappa ', txt)[1:]
 tappe = []
@@ -42,6 +42,8 @@ for p in parti:
             if l == '[/APPROFONDIMENTO]':
                 apr['chiuso'] = True; continue
             if apr and not apr.get('chiuso'):
+                if l.startswith('[♪'):
+                    apr['musica'] = next(v for k, v in MUSICA.items() if k in l); continue
                 apr['testo'].append(l); continue
             if l.startswith('[♪'):
                 mus = next((v for k, v in MUSICA.items() if k in l), dict(titolo=re.sub(r'^\[♪ MUSICA FACOLTATIVA:\s*|\]$', '', l), testo='', src='', cred=''))
@@ -78,6 +80,7 @@ for i, D in enumerate(tappe):
             c['apr']['src'] = audio_di(c['apr']['nome']) or ''
             if c['apr']['src']: D['audio'][c['id'] + '-' + c['apr']['nome']] = c['apr']['src']
     D['musica'] = {c['id']: c['musica'] for c in D['capitoli'] if c.get('musica', {}).get('src')}
+    D['musica'].update({c['id'] + '-apr': c['apr']['musica'] for c in D['capitoli'] if c.get('apr', {}).get('musica')})
     for f in FOTO:
         if f['tappa'] != D['slug']: continue
         D['foto'][f['nome']] = dict(src='foto/' + f['file'], cap=f['cap'], autore=f['autore'], licenza=f['licenza'], licUrl=f['licUrl'], link=f['link'])
