@@ -60,7 +60,7 @@ window.DOM={
      "src": "audio/mozart-ave-verum.mp3",
      "cred": "Registrazione: coro e orchestra di Senftenberg (2008), caricata da Ssolbergj su Wikimedia Commons, CC BY-SA 3.0."
     },
-    "src": ""
+    "src": "audio/stpeter-fede.mp3"
    }
   },
   {
@@ -140,7 +140,8 @@ window.DOM={
   "c1": "audio/stpeter-1-v2.mp3",
   "c2": "audio/stpeter-2.mp3",
   "c3": "audio/stpeter-3.mp3",
-  "c4": "audio/stpeter-4.mp3"
+  "c4": "audio/stpeter-4.mp3",
+  "c3-fede": "audio/stpeter-fede.mp3"
  },
  "musica": {
   "c3": {
