@@ -51,7 +51,7 @@ details summary{min-height:44px;display:flex;align-items:center;font-weight:700;
 .nav #nf{flex:1;background:var(--gold);border:0;color:#fff}.nav #nf small{display:block;font-size:.72rem;font-weight:600;opacity:.95}
 .nav button:disabled{opacity:.35}
 .lk{font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin:18px 0 6px}
-.apr .acts{margin-top:10px}.txt2 p{margin:.6em 0}.txt2 p.on{background:var(--panel)}
+.apr .acts{margin-top:10px}.txt2 p{margin:.6em 0}.txt2 p.on{background:color-mix(in srgb,var(--gold) 22%,transparent);border-radius:6px}
 .mus{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0}.mus b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem}.mus p{font-size:.9rem;margin:.3em 0}.mus .play{width:100%;margin-top:6px}
 .pair .fig:nth-child(2) img{aspect-ratio:1201/847;object-fit:cover;object-position:14% 100%}
 .ba{position:relative;overflow:hidden;border-radius:14px;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#222;margin:12px 0 4px}.ba img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none}.ba .old{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
