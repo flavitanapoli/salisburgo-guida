@@ -71,8 +71,8 @@ footer{color:var(--soft);font-size:.8rem;text-align:center;padding:18px 0 40px}
 <p class="hint" id="cufT" hidden>Per ascoltare i racconti servono cuffie o auricolari collegati al telefono: così sentite bene anche in piazza, senza disturbare.</p>
 <div class="off" id="off" hidden></div>
 <section class="card"><h3>Perché «Cammino Sonoro»</h3>
-<div class="btns"><button class="b1" id="camP">▶ Ascolta · 30 s</button><button class="b2" id="camL">📖 Leggi</button></div>
-<p id="camT" hidden>Salisburgo è la città di Mozart. Qui nacque, qui fu battezzato, qui suonò l'organo del Duomo, e qui fece cantare la sua Messa in do minore alla moglie Constanze. Ma prima di Mozart ci sono milletrecento anni di monaci, vescovi e principi, e una città costruita per essere guardata. Per questo la visitiamo così: camminando e ascoltando.</p>
+<div class="btns"><button class="b1" id="camP">▶ Ascolta · 35 s</button><button class="b2" id="camL">📖 Leggi</button></div>
+<p id="camT" hidden>Salisburgo è la città di Mozart. Qui nacque, qui fu battezzato, qui suonò l'organo del Duomo, e qui fece cantare la sua Messa in do minore alla moglie Constanze. Ma prima di Mozart ci sono più di mille anni di monaci, vescovi e principi, e una città costruita per essere guardata. Per questo la visitiamo così: camminando e ascoltando.</p>
 <audio id="camA" preload="none" src="audio/cammino-sonoro.mp3"></audio></section>
 <section class="card map"><h3>La mappa</h3><p>Toccate uno spillo e poi «Apri la tappa». Con due dita ingrandite la mappa.</p><p class="leg">🚻 bagno pubblico · ♿ accessibile in carrozzina · € a pagamento</p><div id="mapW"></div>
 <button class="dv" id="mapG">📍 Dove sono io?</button><p class="msg" id="mapM" hidden></p></section>
@@ -99,8 +99,8 @@ $('tappe').innerHTML=T.map(t=>{const f=FOTO[t.n];
 $('go').href='#tappe';
 $('cufB').onclick=()=>{$('cufT').hidden=!$('cufT').hidden};
 $('camL').onclick=()=>{const p=$('camT');p.hidden=!p.hidden;$('camL').textContent=p.hidden?'📖 Leggi':'✕ Chiudi il testo'};
-$('camP').onclick=()=>{const a=$('camA');if(a.paused){a.play();$('camP').textContent='❚❚ Pausa'}else{a.pause();$('camP').textContent='▶ Ascolta · 30 s'}};
-$('camA').onended=()=>{$('camP').textContent='▶ Ascolta · 30 s'};
+$('camP').onclick=()=>{const a=$('camA');if(a.paused){a.play();$('camP').textContent='❚❚ Pausa'}else{a.pause();$('camP').textContent='▶ Ascolta · 35 s'}};
+$('camA').onended=()=>{$('camP').textContent='▶ Ascolta · 35 s'};
 /* mappa con gli spilli e punto blu (mappa.js) */
 disegnaMappa($('mapW'),'');
 $('mapG').onclick=()=>dovesono($('mapW'),t=>{const m=$('mapM');m.hidden=false;m.textContent=t});
