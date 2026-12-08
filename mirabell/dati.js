@@ -14,7 +14,7 @@ window.DOM={
    "min": 1,
    "testo": [
     "Benvenuti a Salisburgo. Il nostro cammino comincia in un giardino e finirà nel luogo dove la città è nata, il monastero di San Pietro. In mezzo ci sono il fiume, la casa di Mozart e il Duomo.",
-    "Ora guardate verso sud, oltre le aiuole. Il giardino è disegnato per incorniciare il Duomo e, più in alto, la Fortezza. Quello è il nostro traguardo."
+    "Ora guardate verso sud, oltre le aiuole. Il giardino è disegnato per incorniciare il Duomo e, più in alto, la Fortezza. Il nostro traguardo è proprio lì, ai piedi della roccia."
    ],
    "foto": "c1"
   },

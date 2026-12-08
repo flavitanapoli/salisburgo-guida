@@ -15,7 +15,7 @@ window.DOM={
    "testo": [
     "Finiamo dove la città è cominciata.",
     "Intorno al 696 arrivò qui un vescovo di nome Ruperto. Trovò le rovine di una città romana e, ai piedi di questa parete di roccia, fondò un monastero dedicato a san Pietro. Da allora i monaci benedettini non se ne sono mai andati: questo è il monastero di lingua tedesca più antico con una vita ininterrotta. Si prega in questo luogo da più di milletrecento anni.",
-    "La roccia sopra di voi è il colle della Fortezza, dove salirete nel pomeriggio. E il ristorante del cortile non è da meno: un documento dell'anno 803 lo nomina già, e si vanta di essere il più antico dell'Europa centrale."
+    "La roccia sopra di voi è il colle della Fortezza. E il ristorante del cortile non è da meno: un documento dell'anno 803 lo nomina già, e si vanta di essere il più antico dell'Europa centrale."
    ],
    "foto": "c1"
   },
