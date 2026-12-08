@@ -129,10 +129,10 @@ const view=(st,x)=>{
  if(st==='si')box.innerHTML=`<p class="ok">✓ Guida scaricata: funziona anche senza internet.</p>${nota}<button class="sm" id="offGo">Scarica di nuovo</button>`;
  if(st==='err')box.innerHTML='<p class="ok">Download non completato.</p><p>Controllate di essere collegati al wifi e riprovate.</p><button id="offGo">Riprova</button>';
  const b=document.getElementById('offGo');if(b)b.onclick=get};
-const check=async()=>{try{const L=await list(),c=await caches.open(CN);for(const f of L){if(!(await c.match(f)))return view('no')}view('si')}catch(e){view('no')}};
+const check=async()=>{try{const L=await list(),c=await caches.open(CN);for(const f of L){if(!(await c.match(f))){let r=null;try{r=await fetch(f,{method:'HEAD',cache:'reload'})}catch(e){}if(!r||r.status!==404)return view('no')}}view('si')}catch(e){view('no')}};
 const get=async()=>{view('run',{i:0,n:1});try{const L=await list(),c=await caches.open(CN);let i=0;view('run',{i,n:L.length});
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  for(const f of L){const r=await fetch(f,{cache:'reload'});if(!r.ok)throw new Error(f);await c.put(f,r);i++;view('run',{i,n:L.length})}
+  for(const f of L){const r=await fetch(f,{cache:'reload'});if(r.status===404){i++;continue}if(!r.ok)throw new Error(f);await c.put(f,r);i++;view('run',{i,n:L.length})}
   view('si')}catch(e){view('err')}};
 ob.onclick=()=>{box.hidden=!box.hidden};
 if(ok)navigator.serviceWorker.register('sw.js',{scope:'./'}).then(()=>{ob.hidden=false;view('no');check()}).catch(()=>{});
