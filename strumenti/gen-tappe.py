@@ -101,13 +101,13 @@ for i, D in enumerate(tappe):
 <html lang="it"><head>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta charset="utf-8"><meta name="robots" content="noindex">
-<title>Cammino Sonoro di Salisburgo</title>
+<title>Salisburgo · La città di Mozart</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 </head><body>
 <script src="dati.js?v=%d"></script>
 <script src="../tappa.js?v=%d"></script>
-<script>document.title=DOM.titolo+' · Cammino Sonoro di Salisburgo';if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});</script>
+<script>document.title=DOM.titolo+' · Salisburgo';if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});</script>
 </body></html>
 ''' % (DATI_V, TAPPA_V))
     print(D['n'], D['slug'], len(D['capitoli']), 'capitoli', D['durata'])
