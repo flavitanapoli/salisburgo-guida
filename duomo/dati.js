@@ -226,7 +226,11 @@ window.DOM={
  },
  "audio": {
   "c1": "audio/duomo-1.mp3",
-  "c2": "audio/duomo-2.mp3"
+  "c2": "audio/duomo-2.mp3",
+  "c3": "audio/duomo-3.mp3",
+  "c4": "audio/duomo-4.mp3",
+  "c5": "audio/duomo-5.mp3",
+  "c6": "audio/duomo-6.mp3"
  },
  "musica": {},
  "dopo": {
