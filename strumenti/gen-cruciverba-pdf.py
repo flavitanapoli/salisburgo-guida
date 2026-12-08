@@ -28,13 +28,13 @@ def griglia(x0, ytop, cs, sol):
         c.setStrokeColorRGB(*NERO); c.setLineWidth(0.9); c.setFillColorRGB(1, 1, 1); c.rect(x, y, cs, cs, fill=1, stroke=1)
         if (r, col) in num:
             c.setFillColorRGB(*ORO); c.setFont('AtkB', cs * 0.27); c.drawString(x + cs * 0.07, y + cs * 0.7, str(num[(r, col)]))
-        if sol:
-            c.setFillColorRGB(*NERO); c.setFont('AtkB', cs * 0.55); c.drawCentredString(x + cs / 2, y + cs * 0.22, ch)
+        if sol or (r, col) in num:
+            c.setFillColorRGB(*(NERO if sol else (0.62, 0.62, 0.62))); c.setFont('AtkB', cs * 0.55); c.drawCentredString(x + cs / 2, y + cs * 0.22, ch)
 # pagina 1
 testa('Il cruciverba della giornata')
 c.setFont('Atk', 10.5); c.setFillColorRGB(0.3, 0.3, 0.3)
-c.drawCentredString(PW / 2, PH - 34 * mm, 'Tutte le risposte sono nei racconti della guida. Le soluzioni sono sul retro.')
-cs = 9.2 * mm; x0 = (PW - W * cs) / 2; ytop = PH - 39 * mm
+c.drawCentredString(PW / 2, PH - 34 * mm, 'Tutte le risposte sono nei racconti della guida. La prima lettera di ogni parola c\'è già.')
+cs = min(12 * mm, 180 * mm / W); x0 = (PW - W * cs) / 2; ytop = PH - 39 * mm
 griglia(x0, ytop, cs, False)
 y = ytop - H * cs - 9 * mm
 colw = (PW - 30 * mm) / 2
@@ -43,15 +43,15 @@ for k, (d, tit) in enumerate([('A', 'Orizzontali'), ('D', 'Verticali')]):
     c.setFillColorRGB(*ORO); c.setFont('Cor', 15); c.drawString(x, yy, tit); yy -= 5.5 * mm
     for w in sorted([w for w in cw['words'] if w['d'] == d], key=lambda w: w['n']):
         t = '%d. %s (%d)' % (w['n'], w['clue'], len(w['w']))
-        c.setFillColorRGB(*NERO); c.setFont('Atk', 9.6)
+        c.setFillColorRGB(*NERO); c.setFont('Atk', 11.5)
         words = t.split(); line = ''
         for wd in words:
-            if pdfmetrics.stringWidth(line + ' ' + wd, 'Atk', 9.6) > colw - 2 * mm and line:
-                c.drawString(x, yy, line); yy -= 4.3 * mm; line = '   ' + wd
+            if pdfmetrics.stringWidth(line + ' ' + wd, 'Atk', 11.5) > colw - 2 * mm and line:
+                c.drawString(x, yy, line); yy -= 5 * mm; line = '   ' + wd
             else: line = (line + ' ' + wd).strip() if not line.startswith('   ') else line + ' ' + wd
-        c.drawString(x, yy, line); yy -= 5 * mm
+        c.drawString(x, yy, line); yy -= 6 * mm
 c.showPage()
 testa('Soluzioni')
-cs = 8 * mm; x0 = (PW - W * cs) / 2
+cs = min(10 * mm, 170 * mm / W); x0 = (PW - W * cs) / 2
 griglia(x0, PH - 36 * mm, cs, True)
 c.save()

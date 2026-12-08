@@ -1,24 +1,16 @@
-import random, json
-W=[("PEGASO","Il cavallo alato del giardino di Mirabell"),
-("SALOME","La donna per cui Wolf Dietrich costruì il palazzo"),
-("MIRABELL","«Bello da vedere»: il nome nuovo del palazzo"),
-("DONNER","Scolpì gli angioletti della scala del palazzo"),
-("SALZACH","Il fiume del sale"),
-("FEINGOLD","Marko, sopravvissuto ai lager: oggi il ponte porta il suo nome"),
-("NANNERL","La sorella di Wolfgang"),
-("THEOPHILUS","Nome di battesimo di Mozart: in latino diventerà Amadeus"),
-("LEOPOLD","Il padre di Mozart, violinista dell'arcivescovo"),
-("SOLARI","Santino, l'architetto del Duomo"),
-("MASCAGNI","Donato, pittore fiorentino del soffitto del Duomo"),
-("VIRGILIO","Il vescovo venuto dall'Irlanda che dedicò la prima cattedrale"),
-("RUPERTO","Il vescovo che intorno al 696 fondò San Pietro"),
-("MOHR","Joseph, autore delle parole di «Astro del ciel»"),
-("CONSTANZE","La moglie di Mozart: cantò nella Messa in do minore"),
-("CATACOMBE","Le aperture nella roccia del cimitero di San Pietro"),
-("SETTE","Quanti sono gli organi del Duomo"),
-("TRITONE","Soffia l'acqua verso il cielo sulla fontana della Residenzplatz"),
-("MANZU","Giacomo, scultore della porta della carità"),
-("FISCHER","Johann Bernhard ___ von Erlach, architetto del giardino e della Kollegienkirche")]
+import random, json, sys
+W=[("SALE","La ricchezza della città, che le ha dato anche il nome"),
+("FIUME","Il Salzach, attraversato sul ponte"),
+("LUCCHETTI","Quelli delle coppie, sui parapetti del ponte"),
+("CAVALLO","Pegaso, nel giardino di Mirabell, è un ___ alato"),
+("ANGELI","Popolano la scala del palazzo di Mirabell"),
+("GRANO","La Getreidegasse è la via del ___"),
+("INSEGNE","Di ferro battuto, sopra le botteghe"),
+("GIALLA","Il colore della casa dove nacque Mozart"),
+("AMADEUS","Theophilus, in latino"),
+("CUPOLA","Quella del Duomo crollò nel 1944"),
+("ORGANI","Nel Duomo sono sette"),
+("MONACI","A San Pietro pregano da più di milletrecento anni")]
 def build(seed):
     rnd=random.Random(seed); ws=W[:]; rnd.shuffle(ws); ws.sort(key=lambda x:-len(x[0]) if rnd.random()<0.7 else 0)
     g={}; placed=[]
@@ -60,13 +52,13 @@ def build(seed):
 best=None
 for s in range(4000):
     pl,H,Wd,r0,c0=build(s)
-    if max(H,Wd)>17: continue
+    if max(H,Wd)>13: continue
     sc=len(pl)*100-H*Wd*0.3-abs(H*1.3-Wd)*2
     if best is None or sc>best[0]: best=(sc,s,pl,H,Wd,r0,c0)
 sc,s,pl,H,Wd,r0,c0=best
 print('seed',s,'parole',len(pl),'di',len(W),'griglia',H,'x',Wd)
 print('mancano',[w for w,_ in W if w not in [p[0][0] for p in pl]])
-json.dump(dict(H=H,W=Wd,words=[dict(w=p[0][0],clue=p[0][1],r=p[1]-r0,c=p[2]-c0,d=p[3]) for p in pl]),open('/tmp/cw.json','w'),ensure_ascii=False)
+json.dump(dict(H=H,W=Wd,words=[dict(w=p[0][0],clue=p[0][1],r=p[1]-r0,c=p[2]-c0,d=p[3]) for p in pl]),open(sys.argv[1],'w'),ensure_ascii=False)
 grid=[[' ']*Wd for _ in range(H)]
 for p in pl:
     (w,_),r,c,d=p; dr,dc=(0,1) if d=='A' else (1,0)
