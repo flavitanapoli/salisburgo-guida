@@ -130,5 +130,148 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
   "link": "https://commons.wikimedia.org/wiki/File:2017-02-19-Panorama-Salzburg--Dom-0998-1000.jpg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/2017-02-19-Panorama-Salzburg--Dom-0998-1000.jpg/1280px-2017-02-19-Panorama-Salzburg--Dom-0998-1000.jpg"
+ },
+ {
+  "tappa": "mirabell",
+  "nome": "c1",
+  "file": "vista-giardino.jpg",
+  "cap": "Dal giardino di Mirabell verso la Fortezza.",
+  "autore": "Amiodarone e Rseyfrie (de.wikipedia)",
+  "licenza": "CC BY-SA 3.0",
+  "licUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "link": "https://commons.wikimedia.org/wiki/File:View_of_Salzburg_Fortress_from_Mirabell_Gardens.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/View_of_Salzburg_Fortress_from_Mirabell_Gardens.jpg"
+ },
+ {
+  "tappa": "mirabell",
+  "nome": "c2",
+  "file": "palazzo.jpg",
+  "cap": "Il palazzo di Mirabell dal giardino.",
+  "autore": "Clemens Stockner",
+  "licenza": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Mirabell_01.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Salzburg_Mirabell_01.jpg/1280px-Salzburg_Mirabell_01.jpg"
+ },
+ {
+  "tappa": "mirabell",
+  "nome": "c3",
+  "file": "scala-angeli.jpg",
+  "cap": "La scala degli angeli di Georg Raphael Donner.",
+  "autore": "MatthiasKabel",
+  "licenza": "CC BY-SA 3.0",
+  "licUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Schloss_Mirabell_Engelsstiege_01.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Salzburg_Schloss_Mirabell_Engelsstiege_01.jpg/1280px-Salzburg_Schloss_Mirabell_Engelsstiege_01.jpg"
+ },
+ {
+  "tappa": "mirabell",
+  "nome": "c4",
+  "file": "giardino.jpg",
+  "cap": "La grande fontana del giardino e il palazzo.",
+  "autore": "Isiwal",
+  "licenza": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Mirabellgarten-8098.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Salzburg_Mirabellgarten-8098.jpg/1280px-Salzburg_Mirabellgarten-8098.jpg"
+ },
+ {
+  "tappa": "makartplatz",
+  "nome": "c2",
+  "file": "salzach.jpg",
+  "cap": "Il Salzach e la città vecchia dal ponte.",
+  "autore": "Leonhard Lenz",
+  "licenza": "CC0",
+  "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "link": "https://commons.wikimedia.org/wiki/File:Marko-Feingold-Steg_Salzburg_2023-09-28_02.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Marko-Feingold-Steg_Salzburg_2023-09-28_02.jpg/1280px-Marko-Feingold-Steg_Salzburg_2023-09-28_02.jpg"
+ },
+ {
+  "tappa": "makartplatz",
+  "nome": "c3",
+  "file": "ponte-feingold.jpg",
+  "cap": "Il ponte Marko Feingold.",
+  "autore": "Flocci Nivis",
+  "licenza": "CC BY 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:20230610_Marko-Feingold-Steg.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/20230610_Marko-Feingold-Steg.jpg/1280px-20230610_Marko-Feingold-Steg.jpg"
+ },
+ {
+  "tappa": "getreidegasse",
+  "nome": "c1",
+  "file": "insegne.jpg",
+  "cap": "Le insegne di ferro battuto della Getreidegasse.",
+  "autore": "Jorge Franganillo",
+  "licenza": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Getreidegasse_(48481774701).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Salzburg_Getreidegasse_%2848481774701%29.jpg/1280px-Salzburg_Getreidegasse_%2848481774701%29.jpg"
+ },
+ {
+  "tappa": "getreidegasse",
+  "nome": "c2",
+  "file": "casa-gialla.jpg",
+  "cap": "La casa natale di Mozart vista dalla piazza dietro.",
+  "autore": "Andrew Bossi",
+  "licenza": "CC BY-SA 2.5",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_-_Hagenauerplatz_-_Mozart%27s_Geburtshaus_(cropped).jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Salzburg_-_Hagenauerplatz_-_Mozart%27s_Geburtshaus_%28cropped%29.jpg/1280px-Salzburg_-_Hagenauerplatz_-_Mozart%27s_Geburtshaus_%28cropped%29.jpg"
+ },
+ {
+  "tappa": "getreidegasse",
+  "nome": "c3",
+  "file": "passaggio.jpg",
+  "cap": "Uno dei passaggi coperti tra la Getreidegasse e la piazza.",
+  "autore": "Isiwal",
+  "licenza": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Getreidegasse_3_Schatz_Durchhaus-9151.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Salzburg_Getreidegasse_3_Schatz_Durchhaus-9151.jpg/1280px-Salzburg_Getreidegasse_3_Schatz_Durchhaus-9151.jpg"
+ },
+ {
+  "tappa": "duomo",
+  "nome": "c2",
+  "file": "colonna-maria.jpg",
+  "cap": "La colonna dell'Immacolata nella piazza del Duomo.",
+  "autore": "Zairon",
+  "licenza": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Domplatz_Mariens%C3%A4ule_1.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Salzburg_Domplatz_Mariens%C3%A4ule_1.jpg/1280px-Salzburg_Domplatz_Mariens%C3%A4ule_1.jpg"
+ },
+ {
+  "tappa": "stpeter",
+  "nome": "c1",
+  "file": "cortile.jpg",
+  "cap": "Il cortile dell'abbazia di San Pietro, sotto la Fortezza.",
+  "autore": "Zairon",
+  "licenza": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Erzabtei_St._Peter_Innenhof_1.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Salzburg_Erzabtei_St._Peter_Innenhof_1.jpg/1280px-Salzburg_Erzabtei_St._Peter_Innenhof_1.jpg"
+ },
+ {
+  "tappa": "stpeter",
+  "nome": "c3",
+  "file": "navata.jpg",
+  "cap": "La navata della chiesa di San Pietro.",
+  "autore": "Isiwal",
+  "licenza": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Stiftskirche_St.Peter-4363.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Salzburg_Stiftskirche_St.Peter-4363.jpg/1280px-Salzburg_Stiftskirche_St.Peter-4363.jpg"
+ },
+ {
+  "tappa": "stpeter",
+  "nome": "c4",
+  "file": "croci.jpg",
+  "cap": "Le croci di ferro battuto nel cimitero di San Pietro.",
+  "autore": "Flocci Nivis",
+  "licenza": "CC BY 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by/4.0",
+  "link": "https://commons.wikimedia.org/wiki/File:20230610_Petersfriedhof_Salzburg_01.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/20230610_Petersfriedhof_Salzburg_01.jpg/1280px-20230610_Petersfriedhof_Salzburg_01.jpg"
  }
 ]
