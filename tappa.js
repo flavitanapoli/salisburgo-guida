@@ -50,6 +50,7 @@ details summary{min-height:44px;display:flex;align-items:center;font-weight:700;
 .nav #nb{flex:0 0 34%;background:#fff;border:2px solid var(--line)}
 .nav #nf{flex:1;background:var(--gold);border:0;color:#fff}.nav #nf small{display:block;font-size:.72rem;font-weight:600;opacity:.95}
 .nav button:disabled{opacity:.35}
+.lk{font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin:18px 0 6px}
 .mus{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0}.mus b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem}.mus p{font-size:.9rem;margin:.3em 0}.mus .play{width:100%;margin-top:6px}
 .pair .fig:nth-child(2) img{aspect-ratio:1201/847;object-fit:cover;object-position:14% 100%}
 .ba{position:relative;overflow:hidden;border-radius:14px;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#222;margin:12px 0 4px}.ba img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none}.ba .old{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
@@ -78,19 +79,19 @@ const C=D.capitoli,N=C.length,haAudio=Object.keys(D.audio||{}).length>0;
 
 /* schermate: 0 = arrivo, 1..N = capitoli, N+1 = fine */
 let h=`<div class="bar"><div class="w"><div class="t"><small>Tappa ${D.n} di 5</small><span id="dove">${esc(D.titolo)}</span></div><div class="sz"><a class="hm" href="../" aria-label="Tutte le tappe">☰ Tappe</a><button id="am" aria-label="Testo più piccolo">A−</button><button id="ap" aria-label="Testo più grande">A+</button></div></div></div><main class="w">`;
+let chk={};try{chk=JSON.parse(localStorage.getItem('chk'+D.n)||'{}')}catch(e){}
 h+=`<section class="scr" data-s="0"><div class="k"><a href="../">← Tutte le tappe</a> · Tappa ${D.n} di 5</div><h1>${esc(D.titolo)}</h1><p class="sub">${esc(D.sottotitolo)}</p>
  ${fig('copertina')}<span class="pill">${esc(D.durata)}</span><span class="pill">${N} capitoli</span>
  <div class="box"><b>Dove ci ritroviamo</b>${esc(D.ritrovo)}.</div>${D.nota?`<p class="src">${esc(D.nota)}</p>`:''}
+ <h3 class="lk">Cosa cercare durante la tappa</h3><div class="look">${D.cerca.map((c,k)=>`<label><input type="checkbox" data-k="${k}" ${chk[k]?'checked':''}><span>${esc(c)}</span></label>`).join('')}</div>
  <p><b>🎧 Per ascoltare i racconti servono cuffie o auricolari collegati al telefono.</b></p>${haAudio?'':'<p class="soon">I racconti audio arriveranno presto. Per ora potete leggere.</p>'}</section>`;
 C.forEach((c,i)=>{const a=D.audio&&D.audio[c.id];
  h+=`<section class="scr" data-s="${i+1}" id="${c.id}" hidden><div class="k hd">Capitolo ${i+1} di ${N}</div>
  <div class="ch-h"><h2>${esc(c.titolo)}</h2><span class="min">${c.min} min</span></div>
  ${a?`<div class="acts"><button class="play" data-a="${esc(a)}">▶ Ascolta</button><button class="rd">📖 Leggi</button></div>`:''}
  ${c.foto?fig(c.foto):''}${D.pianta&&D.pianta.in===c.id?pianta():''}<div class="txt"${a?' hidden':''}>${c.testo.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${c.prima?prima(c.prima):''}${c.musica?mus(c.musica):''}</section>`});
-let chk={};try{chk=JSON.parse(localStorage.getItem('chk'+D.n)||'{}')}catch(e){}
 const d=D.dopo;
-h+=`<section class="scr" data-s="${N+1}" hidden><div class="k hd">Prima di ripartire</div><h2>Cosa cercare</h2>
- <div class="look">${D.cerca.map((c,k)=>`<label><input type="checkbox" data-k="${k}" ${chk[k]?'checked':''}><span>${esc(c)}</span></label>`).join('')}</div>
+h+=`<section class="scr" data-s="${N+1}" hidden><div class="k hd">Fine della tappa</div>
  <div class="next">${d.n?`<div class="k">Prossima tappa · ${d.n} di 5</div><h2>${esc(d.nome)}</h2>
  <a class="a1" href="${esc(d.url)}">Apri la tappa ${d.n} →</a>`:`<div class="k">Fine del cammino</div><h2>Avete visto tutte le tappe</h2><a class="a1" href="${esc(d.url)}">Torna all'elenco delle tappe</a>`}
 </div>
@@ -114,7 +115,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.play');if(b){if
 
 /* navigazione una schermata alla volta */
 const S=[...document.querySelectorAll('.scr')],L=S.length;
-const nome=i=>i===0?'Arrivo':i<=N?C[i-1].titolo:'Cosa cercare';
+const nome=i=>i===0?'Arrivo':i<=N?C[i-1].titolo:'Fine della tappa';
 let i=0;try{const m=/^#s(\d+)$/.exec(location.hash);if(m)i=Math.min(L-1,+m[1])}catch(e){}
 const show=k=>{stop();i=k;S.forEach((s,j)=>s.hidden=j!==k);$('nb').disabled=k===0;
  $('nf').innerHTML=k===0?`Cominciamo →<small>${esc(C[0].titolo)}</small>`:k<L-1?`Avanti →<small>${esc(nome(k+1))}</small>`:(d.n?`Tappa ${d.n} →<small>${esc(d.nome)}</small>`:'Tutte le tappe →');
