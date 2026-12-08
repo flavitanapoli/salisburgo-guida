@@ -27,7 +27,7 @@ window.DOM={
     "Fermatevi al centro del ponte. Sotto di voi scorre il Salzach, il fiume del sale. Il nome della città viene da lì: la ricchezza di Salisburgo, per secoli, fu il sale, estratto nelle montagne e trasportato sull'acqua.",
     "Ora guardate la città vecchia. Da qui la vedete tutta insieme: le cupole e i campanili dove stiamo andando, e sopra, la Fortezza."
    ],
-   "foto": null
+   "foto": "c2"
   },
   {
    "id": "c3",
@@ -39,7 +39,7 @@ window.DOM={
     "Sui parapetti vedete i lucchetti delle coppie. La città ha scelto di dare a questo ponte un nome che chiede di non dimenticare.",
     "Scendete dall'altra parte: davanti a voi comincia la Getreidegasse."
    ],
-   "foto": null
+   "foto": "c3"
   }
  ],
  "cerca": [
@@ -73,6 +73,22 @@ window.DOM={
    "licenza": "CC BY-SA 3.0 AT",
    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
    "link": "https://commons.wikimedia.org/wiki/File:Mozarts_Wohnhaus_Makartplatz_8.jpg"
+  },
+  "c2": {
+   "src": "foto/salzach.jpg",
+   "cap": "Il Salzach e la città vecchia dal ponte.",
+   "autore": "Leonhard Lenz",
+   "licenza": "CC0",
+   "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "link": "https://commons.wikimedia.org/wiki/File:Marko-Feingold-Steg_Salzburg_2023-09-28_02.jpg"
+  },
+  "c3": {
+   "src": "foto/ponte-feingold.jpg",
+   "cap": "Il ponte Marko Feingold.",
+   "autore": "Flocci Nivis",
+   "licenza": "CC BY 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by/4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:20230610_Marko-Feingold-Steg.jpg"
   }
  },
  "audio": {},

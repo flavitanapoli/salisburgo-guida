@@ -16,7 +16,7 @@ window.DOM={
     "Alzate gli occhi. La Getreidegasse, la «via del grano», è famosa per le insegne di ferro battuto, che dicevano a chi non sapeva leggere cosa si vendeva in ogni bottega. Le hanno conservate anche molti negozi di oggi, persino le catene internazionali.",
     "Restate vicini: la strada è stretta e sempre affollata."
    ],
-   "foto": null
+   "foto": "c1"
   },
   {
    "id": "c2",
@@ -28,7 +28,7 @@ window.DOM={
     "Dentro oggi c'è il museo. Tra gli oggetti, il violino di quando era bambino e il suo clavicordo. In questa casa passò l'infanzia tra lezioni e viaggi: a sei anni suonava già davanti all'imperatrice a Vienna.",
     "Nel 1773 la famiglia si trasferì nella casa della Makartplatz, quella che avete visto prima di attraversare il fiume."
    ],
-   "foto": null
+   "foto": "c2"
   },
   {
    "id": "c3",
@@ -38,7 +38,7 @@ window.DOM={
     "Le case di questo lato della strada hanno due facciate: una sulla Getreidegasse e una sulla piazza alle loro spalle. Le collegano passaggi coperti e cortili. Prendete uno di questi passaggi: vi porta nella Universitätsplatz.",
     "Se oggi ci sono le bancarelle, siete nel mercato più vivo della città vecchia."
    ],
-   "foto": null
+   "foto": "c3"
   },
   {
    "id": "c4",
@@ -88,6 +88,30 @@ window.DOM={
    "licenza": "CC BY-SA 4.0",
    "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Kollegienkirche_09.jpg"
+  },
+  "c1": {
+   "src": "foto/insegne.jpg",
+   "cap": "Le insegne di ferro battuto della Getreidegasse.",
+   "autore": "Jorge Franganillo",
+   "licenza": "CC BY 2.0",
+   "licUrl": "https://creativecommons.org/licenses/by/2.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Getreidegasse_(48481774701).jpg"
+  },
+  "c2": {
+   "src": "foto/casa-gialla.jpg",
+   "cap": "La casa natale di Mozart vista dalla piazza dietro.",
+   "autore": "Andrew Bossi",
+   "licenza": "CC BY-SA 2.5",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "link": "https://commons.wikimedia.org/wiki/File:Salzburg_-_Hagenauerplatz_-_Mozart%27s_Geburtshaus_(cropped).jpg"
+  },
+  "c3": {
+   "src": "foto/passaggio.jpg",
+   "cap": "Uno dei passaggi coperti tra la Getreidegasse e la piazza.",
+   "autore": "Isiwal",
+   "licenza": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Getreidegasse_3_Schatz_Durchhaus-9151.jpg"
   }
  },
  "audio": {},

@@ -29,7 +29,7 @@ window.DOM={
     "Ora avvicinatevi alla facciata. È di marmo chiaro dell'Untersberg, una montagna poco lontana, sul confine con la Baviera. Le quattro grandi statue davanti all'ingresso sono i due santi vescovi della città, Ruperto e Virgilio, e gli apostoli Pietro e Paolo. Più in alto, gli evangelisti. In cima, Cristo che benedice e regge il mondo.",
     "Le tre porte di bronzo sono degli anni Cinquanta: la fede, la carità e la speranza. Quella centrale, la più grande, è della carità, e l'ha firmata uno scultore italiano, Giacomo Manzù."
    ],
-   "foto": null
+   "foto": "c2"
   },
   {
    "id": "c3",
@@ -170,6 +170,14 @@ window.DOM={
    "licenza": "CC BY-SA 3.0 DE",
    "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
    "link": "https://commons.wikimedia.org/wiki/File:2017-02-19-Panorama-Salzburg--Dom-0998-1000.jpg"
+  },
+  "c2": {
+   "src": "foto/colonna-maria.jpg",
+   "cap": "La colonna dell'Immacolata nella piazza del Duomo.",
+   "autore": "Zairon",
+   "licenza": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Domplatz_Mariens%C3%A4ule_1.jpg"
   }
  },
  "audio": {
