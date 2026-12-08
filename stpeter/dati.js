@@ -119,7 +119,7 @@ window.DOM={
   }
  },
  "audio": {
-  "c1": "audio/stpeter-1.mp3",
+  "c1": "audio/stpeter-1-v2.mp3",
   "c2": "audio/stpeter-2.mp3",
   "c3": "audio/stpeter-3.mp3",
   "c4": "audio/stpeter-4.mp3"

@@ -108,7 +108,7 @@ window.DOM={
   }
  },
  "audio": {
-  "c1": "audio/mirabell-1.mp3",
+  "c1": "audio/mirabell-1-v2.mp3",
   "c2": "audio/mirabell-2.mp3",
   "c3": "audio/mirabell-3.mp3",
   "c4": "audio/mirabell-4.mp3"

@@ -21,7 +21,7 @@ EXTRA = {
 }
 MUSICA = {'Astro del ciel': dict(titolo='«Astro del ciel», la melodia a campane', testo='La melodia di Franz Xaver Gruber, del 1818, suonata come un carillon di campane.', src='audio/astro-del-ciel-campane.mp3', cred='Melodia di F. X. Gruber (1818), pubblico dominio. Versione a campane creata per questa guida.'), 'Grande Messa in do minore': dict(titolo='«Et incarnatus est», dalla Grande Messa in do minore (i primi 4 minuti)', testo='Le parti di soprano Mozart le scrisse per la voce di Constanze.', src='audio/mozart-et-incarnatus-breve.mp3', cred='Registrazione: St Matthew\'s Concert Choir e West London Sinfonia (2011), da IMSLP, pubblico dominio (CC0).')}
 # Versioni dei file: aumentale quando cambiano, così i telefoni scaricano quelli nuovi.
-DATI_V, TAPPA_V = 19, 5
+DATI_V, TAPPA_V = 20, 5
 txt = open(src, encoding='utf-8').read()
 parti = re.split(r'\n# Tappa ', txt)[1:]
 tappe = []
@@ -56,9 +56,15 @@ for i, D in enumerate(tappe):
     if 'pianta' in e:
         pp = dict(e['pianta']); pp['in'] = pp.pop('in_'); D['pianta'] = pp
     D['foto'] = {}
-    # Audio dei racconti: compare solo quando il file esiste (<tappa>/audio/<tappa>-<n>.mp3)
-    D['audio'] = {c['id']: 'audio/%s-%d.mp3' % (D['slug'], k) for k, c in enumerate(D['capitoli'], 1)
-                  if os.path.exists(os.path.join(out, D['slug'], 'audio', '%s-%d.mp3' % (D['slug'], k)))}
+    # Audio dei racconti: <tappa>/audio/<tappa>-<n>.mp3, oppure <tappa>-<n>-v2.mp3 ecc. quando un audio viene rifatto
+    # (nome nuovo, così i telefoni non tengono la versione vecchia in cache). Si usa la versione più alta.
+    import glob
+    def audio_di(k):
+        base = os.path.join(out, D['slug'], 'audio', '%s-%d' % (D['slug'], k))
+        v = sorted(glob.glob(base + '-v*.mp3'), key=lambda f: int(re.search(r'-v(\d+)\.mp3$', f)[1]))
+        f = v[-1] if v else (base + '.mp3' if os.path.exists(base + '.mp3') else None)
+        return f and 'audio/' + os.path.basename(f)
+    D['audio'] = {c['id']: audio_di(k) for k, c in enumerate(D['capitoli'], 1) if audio_di(k)}
     D['musica'] = {c['id']: c['musica'] for c in D['capitoli'] if c.get('musica', {}).get('src')}
     for f in FOTO:
         if f['tappa'] != D['slug']: continue
