@@ -6,8 +6,10 @@ S=7; L={'F5':12,'D5':19,'B4':26,'G4':33,'E4':40,'D4':43.5}
 o=[]
 f=lambda v:'%.1f'%v
 # righi
+o.append('<g class="onde">')
 for y in (12,19,26,33,40):
-    o.append('<polyline class="r" points="%s"/>'%' '.join(f(x)+','+f(y+w(x)) for x in range(0,341,4)))
+    o.append('<polyline class="r" points="%s"/>'%' '.join(f(x)+','+f(y+w(x)) for x in range(0,341+P,4)))
+o.append('</g>')
 # chiave (G4 nel ricciolo, y~24.4 nel disegno originale)
 k=1.36; cx=26
 o.append('<path transform="translate(%s %s) scale(%s)" d="%s"/>'%(f(cx),f(33-24.4*k+w(cx+10)),k,CLEF))
@@ -48,5 +50,6 @@ nota(280,'D5',su=False); pausa4(300); barra(314)
 # 8va
 o.append('<text x="80" y="%s" class="va">8<tspan dy="-3" font-size="7">va</tspan></text>'%f(-1+w(80)))
 o.append('<path class="s" stroke-width=".9" stroke-dasharray="3 2.5" d="M98 -4H300v5"/>')
-svg='''<svg class="staff" viewBox="0 -12 340 70" role="img" aria-label="L'inizio di Eine kleine Nachtmusik di Mozart"><defs><linearGradient id="fd" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".07" stop-color="#fff"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mk"><rect x="0" y="-12" width="340" height="70" fill="url(#fd)"/></mask></defs><g mask="url(#mk)" fill="currentColor"><style>.staff .r{fill:none;stroke:currentColor;stroke-width:.9}.staff .s{fill:none;stroke:currentColor;stroke-width:1.1}.staff .ts{font:700 19px Georgia,serif;text-anchor:middle}.staff .va{font:italic 700 10px Georgia,serif}</style>'''+''.join(o)+'</g></svg>'
-open('/tmp/staff/staff.svg','w').write(svg)
+svg='''<svg class="staff" viewBox="0 -12 340 70" role="img" aria-label="L'inizio di Eine kleine Nachtmusik di Mozart"><defs><linearGradient id="fd" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".07" stop-color="#fff"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mk"><rect x="0" y="-12" width="340" height="70" fill="url(#fd)"/></mask></defs><g mask="url(#mk)" fill="currentColor"><style>.staff .r{fill:none;stroke:currentColor;stroke-width:.9}.staff .s{fill:none;stroke:currentColor;stroke-width:1.1}.staff .ts{font:700 19px Georgia,serif;text-anchor:middle}.staff .va{font:italic 700 10px Georgia,serif}.staff .onde{animation:onde 9s linear infinite}@keyframes onde{to{transform:translateX(-%dpx)}}@media (prefers-reduced-motion:reduce){.staff .onde{animation:none}}</style>'''%P+''.join(o)+'</g></svg>'
+import sys
+open(sys.argv[1] if len(sys.argv)>1 else 'staff.svg','w').write(svg)
