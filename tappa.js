@@ -51,7 +51,12 @@ details summary{min-height:44px;display:flex;align-items:center;font-weight:700;
 .nav #nf{flex:1;background:var(--gold);border:0;color:#fff}.nav #nf small{display:block;font-size:.72rem;font-weight:600;opacity:.95}
 .nav button:disabled{opacity:.35}
 .lk{font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin:18px 0 6px}
-.apr .acts{margin-top:10px}.txt2 p{margin:.6em 0}.txt2 p.on{background:color-mix(in srgb,var(--gold) 22%,transparent);border-radius:6px}
+.apr .acts{margin-top:10px}.quiz{margin:18px 0}.qgo{width:100%;min-height:64px;border:0;border-radius:14px;background:var(--gold);color:#fff;font:700 1.1rem "Atkinson Hyperlegible",system-ui,sans-serif;padding:12px}.qgo small{display:block;font-weight:400;font-size:.85rem;margin-top:3px}
+.qq{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}.qq h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.45rem;margin:.2em 0 .6em;line-height:1.2}.qk{color:var(--goldtx);font-weight:700;font-size:.9rem;margin:0}
+.qa{display:block;width:100%;min-height:52px;margin:8px 0;border-radius:12px;border:2px solid var(--gold);background:#fff;color:inherit;font:700 1.05rem "Atkinson Hyperlegible",system-ui,sans-serif;text-align:left;padding:10px 14px}.qa[disabled]{opacity:.55}
+.qa.si{background:#2e7d32;border-color:#2e7d32;color:#fff;opacity:1}.qa.si::after{content:" ✓"}.qa.no{background:#b3261e;border-color:#b3261e;color:#fff;opacity:1}.qa.no::after{content:" ✗"}
+.qr{font-weight:700;margin:.6em 0}.qr.si{color:#2e7d32}.qr.no{color:#b3261e}.qnx,.qre{width:100%;min-height:52px;border:0;border-radius:12px;background:#1d1b19;color:#fff;font:700 1.05rem "Atkinson Hyperlegible",system-ui,sans-serif;margin-top:6px}
+.txt2 p{margin:.6em 0}.txt2 p.on{background:color-mix(in srgb,var(--gold) 22%,transparent);border-radius:6px}
 .mus{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0}.mus b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem}.mus p{font-size:.9rem;margin:.3em 0}.mus .play{width:100%;margin-top:6px}
 .pair .fig:nth-child(2) img{aspect-ratio:1201/847;object-fit:cover;object-position:14% 100%}
 .ba{position:relative;overflow:hidden;border-radius:14px;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#222;margin:12px 0 4px}.ba img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none}.ba .old{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
@@ -67,6 +72,30 @@ const setFs=v=>{fs=Math.max(16,Math.min(26,v));document.documentElement.style.se
 setFs(fs);
 
 const fig=k=>{const p=D.foto&&D.foto[k];return p?`<figure class="fig"><img src="${esc(p.src)}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)} Foto: ${esc(p.autore)}, ${esc(p.licenza)}.</figcaption></figure>`:''};
+/* quiz finale (solo nell'ultima tappa): [domanda, risposte, indice della giusta] */
+const QUIZ=[
+['Pegaso, nel giardino di Mirabell, è…',['un cavallo alato','un leone alato','un\'aquila'],0],
+['Chi popola la scala del palazzo di Mirabell?',['santi di legno','angioletti di marmo','leoni di bronzo'],1],
+['Cosa vedete sui parapetti del ponte?',['nastri colorati','bandierine','i lucchetti delle coppie'],2],
+['Il Salzach, che avete attraversato sul ponte, è…',['un fiume','un lago','un canale'],0],
+['Per secoli la ricchezza della città, che le ha dato anche il nome, fu…',['l\'argento','il sale','il vino'],1],
+['Getreidegasse vuol dire…',['via dei mercanti','via del vino','via del grano'],2],
+['Cosa c\'è di ferro battuto sopra le botteghe della Getreidegasse?',['le insegne','le lanterne','i balconi'],0],
+['Di che colore è la casa dove nacque Mozart?',['rosa','gialla','azzurra'],1],
+['Il nome Theophilus, in latino, diventò…',['Augustus','Felix','Amadeus'],2],
+['Che cosa del Duomo crollò nel 1944?',['la cupola','la facciata','un campanile'],0],
+['Quanti organi ci sono nel Duomo?',['due','sette','dodici'],1],
+['A San Pietro si prega da più di milletrecento anni. Chi?',['i cavalieri','le suore','i monaci'],2]];
+let qi=0,qok=0;
+const quizBox=()=>`<div class="quiz"><button class="qgo">🎵 Cosa vi ricordate di questa visita?<small>12 domande, si risponde con un tocco</small></button><div class="qq" hidden></div></div>`;
+const quizQ=el=>{if(qi>=QUIZ.length){el.innerHTML=`<p class="qk">Fine</p><h3>${qok===QUIZ.length?'Perfetto: 12 risposte giuste su 12!':`Avete risposto giusto a ${qok} domande su ${QUIZ.length}.`}</h3><button class="qre">↺ Ricomincia</button>`;return}
+ const [d,r]=QUIZ[qi];el.innerHTML=`<p class="qk">Domanda ${qi+1} di ${QUIZ.length}</p><h3>${esc(d)}</h3>${r.map((x,j)=>`<button class="qa" data-j="${j}">${esc(x)}</button>`).join('')}<p class="qr" hidden></p><button class="qnx" hidden>${qi+1<QUIZ.length?'Avanti →':'Vedi il risultato →'}</button>`};
+const quizClick=e=>{const g=e.target.closest('.qgo');if(g){const q=g.nextElementSibling;q.hidden=!q.hidden;if(!q.hidden){qi=0;qok=0;quizQ(q)}return true}
+ const a=e.target.closest('.qa');if(a){const el=a.closest('.qq');if(el.querySelector('.qa[disabled]'))return true;const giusta=QUIZ[qi][2],j=+a.dataset.j;
+  el.querySelectorAll('.qa').forEach((b,k)=>{b.disabled=true;if(k===giusta)b.classList.add('si');else if(k===j)b.classList.add('no')});
+  if(j===giusta)qok++;const r=el.querySelector('.qr');r.hidden=false;r.textContent=j===giusta?'✓ Giusto!':'✗ Non proprio: la risposta giusta è «'+QUIZ[qi][1][giusta]+'».';r.className='qr '+(j===giusta?'si':'no');el.querySelector('.qnx').hidden=false;return true}
+ const n=e.target.closest('.qnx');if(n){const el=n.closest('.qq');qi++;quizQ(el);el.closest('.quiz').scrollIntoView({block:'start'});return true}
+ const re=e.target.closest('.qre');if(re){qi=0;qok=0;quizQ(re.closest('.qq'));return true}return false};
 const mus=m=>`<div class="mus"><b>♪ ${esc(m.titolo)}</b><p>${esc(m.testo)}</p>${m.src?`<button class="play" data-a="${esc(m.src)}">▶ Ascolta la musica</button><p class="src">${esc(m.cred||'')}</p>`:'<p class="soon">Musica facoltativa: in preparazione.</p>'}</div>`;
 const prima=b=>b.pair?`<div class="pair"><figure class="fig"><img src="${esc(b.old.src)}" alt="${esc(b.old.cap)}" loading="lazy"><figcaption><b>${esc(b.tagL)}</b> · ${esc(b.old.cap)} Foto: ${esc(b.old.autore)}.</figcaption></figure><figure class="fig"><img src="${esc(b.new.src)}" alt="${esc(b.new.cap)}" loading="lazy"><figcaption><b>${esc(b.tagR)}</b> · ${esc(b.new.cap)} Foto: ${esc(b.new.autore)}, ${esc(b.new.licenza)}.</figcaption></figure><p class="src">${esc(b.nota||'')}</p></div>`:b.old&&b.new?`<div class="ba" style="--x:50%"><img src="${esc(b.new.src)}" alt="${esc(b.new.cap)}"><img class="old" src="${esc(b.old.src)}" alt="${esc(b.old.cap)}"><span class="tg l">${esc(b.tagL)}</span><span class="tg r">${esc(b.tagR)}</span><span class="ln"></span><span class="kn" aria-hidden="true">⇆</span><input type="range" min="0" max="100" value="50" aria-label="Confronto prima e dopo"></div><p class="src">${esc(b.nota||'Trascinate la linea per vedere il prima e il dopo.')}</p>`:'';
 /* pianta schematica (non in scala): ingresso in basso, altare in alto; i numeri aprono i capitoli */
@@ -97,6 +126,7 @@ h+=`<section class="scr" data-s="${N+1}" hidden><div class="k hd">Fine della tap
  <div class="next">${d.n?`<div class="k">Prossima tappa · ${d.n} di 5</div><h2>${esc(d.nome)}</h2>
  <a class="a1" href="${esc(d.url)}">Apri la tappa ${d.n} →</a>`:`<div class="k">Fine del cammino</div><h2>Avete visto tutte le tappe</h2><a class="a1" href="${esc(d.url)}">Torna all'elenco delle tappe</a>`}
 </div>
+ ${d.n?'':quizBox()}
  <details><summary>Fonti e crediti</summary><ul class="src">${D.fonti.map(f=>`<li><a href="${esc(f[1])}">${esc(f[0])}</a></li>`).join('')}</ul>
  ${Object.keys(D.foto||{}).length?`<p class="src"><b>Foto</b>:</p><ul class="src">${Object.values(D.foto).filter((p,i,a)=>a.findIndex(q=>q.link===p.link)===i).map(p=>`<li><a href="${esc(p.link)}">${esc(p.cap.split('.')[0])}</a>: ${esc(p.autore)}, ${p.licUrl?`<a href="${esc(p.licUrl)}">${esc(p.licenza)}</a>`:esc(p.licenza)}</li>`).join('')}</ul>`:''}
  </details></section></main>
@@ -109,7 +139,7 @@ document.querySelector('.look').addEventListener('change',e=>{chk[e.target.datas
 /* audio con il paragrafo che si illumina */
 let snd=null,cur=null;
 const stop=()=>{if(snd){snd.pause();snd=null}if(cur){cur.classList.remove('on');cur.textContent=cur.closest('.mus:not(.apr)')?'▶ Ascolta la musica':'▶ Ascolta';cur.closest('.scr').querySelectorAll('.txt p,.txt2 p').forEach(p=>p.classList.remove('on'))}cur=null};
-document.addEventListener('click',e=>{const b=e.target.closest('.play');if(b){if(cur===b){stop();return}stop();cur=b;b.classList.add('on');b.textContent='❚❚ Pausa';
+document.addEventListener('click',e=>{if(quizClick(e))return;const b=e.target.closest('.play');if(b){if(cur===b){stop();return}stop();cur=b;b.classList.add('on');b.textContent='❚❚ Pausa';
   const sc=b.closest('.scr'),ps=b.closest('.mus:not(.apr)')?[]:b.closest('.apr')?[...b.closest('.apr').querySelectorAll('.txt2 p')]:b.closest('.mus')?[]:[...sc.querySelectorAll('.txt p')],len=ps.map(p=>p.textContent.length),tot=len.reduce((x,y)=>x+y,0);
   snd=new Audio(b.dataset.a);snd.ontimeupdate=()=>{if(!snd||!snd.duration)return;const f=snd.currentTime/snd.duration*tot;let s=0,k=0;while(k<len.length-1&&s+len[k]<f){s+=len[k];k++}ps.forEach((p,j)=>p.classList.toggle('on',j===k))};
   snd.onended=stop;snd.onerror=()=>{stop();b.textContent='Audio non disponibile'};snd.play().catch(stop);return}
