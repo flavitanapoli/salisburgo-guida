@@ -21,7 +21,7 @@ EXTRA = {
 }
 MUSICA = {'Astro del ciel': dict(titolo='«Astro del ciel», la melodia a campane', testo='La melodia di Franz Xaver Gruber, del 1818, suonata come un carillon di campane.', src='audio/astro-del-ciel-campane.mp3', cred='Melodia di F. X. Gruber (1818), pubblico dominio. Versione a campane creata per questa guida.'), 'Grande Messa in do minore': dict(titolo='«Et incarnatus est», dalla Grande Messa in do minore (i primi 4 minuti)', testo='Le parti di soprano Mozart le scrisse per la voce di Constanze.', src='audio/mozart-et-incarnatus-breve.mp3', cred='Registrazione: St Matthew\'s Concert Choir e West London Sinfonia (2011), da IMSLP, pubblico dominio (CC0).')}
 # Versioni dei file: aumentale quando cambiano, così i telefoni scaricano quelli nuovi.
-DATI_V, TAPPA_V = 20, 5
+DATI_V, TAPPA_V = 21, 6
 txt = open(src, encoding='utf-8').read()
 parti = re.split(r'\n# Tappa ', txt)[1:]
 tappe = []
@@ -32,10 +32,17 @@ for p in parti:
     caps = []
     for blocco in re.split(r'\n## ', p)[1:]:
         r = blocco.strip().split('\n'); ct = re.sub(r'^\d+\.\s*', '', r[0])
-        testo, mus, prima = [], None, None
+        testo, mus, prima, apr = [], None, None, None
         for l in r[1:]:
             l = l.strip()
             if not l or l == '---': continue
+            if l.startswith('[APPROFONDIMENTO:'):
+                tt, nm = [x.strip() for x in l[17:].rstrip(']').split('|')]
+                apr = dict(titolo=tt, nome=nm, testo=[]); continue
+            if l == '[/APPROFONDIMENTO]':
+                apr['chiuso'] = True; continue
+            if apr and not apr.get('chiuso'):
+                apr['testo'].append(l); continue
             if l.startswith('[♪'):
                 mus = next((v for k, v in MUSICA.items() if k in l), dict(titolo=re.sub(r'^\[♪ MUSICA FACOLTATIVA:\s*|\]$', '', l), testo='', src='', cred=''))
                 continue
@@ -45,6 +52,7 @@ for p in parti:
         parole = sum(len(x.split()) for x in testo)
         c = dict(id='c%d' % (len(caps) + 1), titolo=ct, min=max(1, round(parole / 130)), testo=testo, foto=None)
         if mus: c['musica'] = mus
+        if apr: apr.pop('chiuso', None); c['apr'] = apr
         if prima: c['prima'] = prima
         caps.append(c)
     tot = sum(len(' '.join(c['testo']).split()) for c in caps)
@@ -60,11 +68,15 @@ for i, D in enumerate(tappe):
     # (nome nuovo, così i telefoni non tengono la versione vecchia in cache). Si usa la versione più alta.
     import glob
     def audio_di(k):
-        base = os.path.join(out, D['slug'], 'audio', '%s-%d' % (D['slug'], k))
+        base = os.path.join(out, D['slug'], 'audio', '%s-%s' % (D['slug'], k))
         v = sorted(glob.glob(base + '-v*.mp3'), key=lambda f: int(re.search(r'-v(\d+)\.mp3$', f)[1]))
         f = v[-1] if v else (base + '.mp3' if os.path.exists(base + '.mp3') else None)
         return f and 'audio/' + os.path.basename(f)
     D['audio'] = {c['id']: audio_di(k) for k, c in enumerate(D['capitoli'], 1) if audio_di(k)}
+    for c in D['capitoli']:
+        if 'apr' in c:
+            c['apr']['src'] = audio_di(c['apr']['nome']) or ''
+            if c['apr']['src']: D['audio'][c['id'] + '-' + c['apr']['nome']] = c['apr']['src']
     D['musica'] = {c['id']: c['musica'] for c in D['capitoli'] if c.get('musica', {}).get('src')}
     for f in FOTO:
         if f['tappa'] != D['slug']: continue

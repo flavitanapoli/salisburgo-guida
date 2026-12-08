@@ -43,6 +43,18 @@ window.DOM={
     "testo": "Le parti di soprano Mozart le scrisse per la voce di Constanze.",
     "src": "audio/mozart-et-incarnatus-breve.mp3",
     "cred": "Registrazione: St Matthew's Concert Choir e West London Sinfonia (2011), da IMSLP, pubblico dominio (CC0)."
+   },
+   "apr": {
+    "titolo": "La fede di Mozart",
+    "nome": "fede",
+    "testo": [
+     "Mozart crebbe in una famiglia molto credente. A casa si pregava insieme, si digiunava, ci si confessava spesso. Quando era in viaggio, il padre gli scriveva per ricordargli la messa e la confessione: «Dio deve venire prima di tutto».",
+     "Gran parte della sua musica sacra, più di sessanta composizioni, nacque proprio qui, per il Duomo e per le chiese di Salisburgo.",
+     "Da adulto, a Vienna, fu anche massone, come molti cattolici di allora, e non vedeva contrasto tra le due cose.",
+     "Nell'aprile del 1787 seppe che il padre era gravemente malato, e gli scrisse una lettera rimasta famosa. Gli diceva che la morte, a guardarla bene, è la vera meta della nostra vita; che da qualche anno ne aveva fatto un'amica, e che la sua immagine non lo spaventava più, anzi gli dava pace e conforto. Leopold morì poche settimane dopo. Quella lettera oggi è tornata qui: la custodisce la Fondazione Mozarteum.",
+     "Negli ultimi mesi di vita scrisse due delle sue pagine sacre più amate, l'«Ave verum corpus» e il Requiem, che la morte gli impedì di finire."
+    ],
+    "src": ""
    }
   },
   {

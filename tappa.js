@@ -51,6 +51,7 @@ details summary{min-height:44px;display:flex;align-items:center;font-weight:700;
 .nav #nf{flex:1;background:var(--gold);border:0;color:#fff}.nav #nf small{display:block;font-size:.72rem;font-weight:600;opacity:.95}
 .nav button:disabled{opacity:.35}
 .lk{font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin:18px 0 6px}
+.apr .acts{margin-top:10px}.txt2 p{margin:.6em 0}.txt2 p.on{background:var(--panel)}
 .mus{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0}.mus b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem}.mus p{font-size:.9rem;margin:.3em 0}.mus .play{width:100%;margin-top:6px}
 .pair .fig:nth-child(2) img{aspect-ratio:1201/847;object-fit:cover;object-position:14% 100%}
 .ba{position:relative;overflow:hidden;border-radius:14px;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#222;margin:12px 0 4px}.ba img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none}.ba .old{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
@@ -69,6 +70,7 @@ const fig=k=>{const p=D.foto&&D.foto[k];return p?`<figure class="fig"><img src="
 const mus=m=>`<div class="mus"><b>♪ ${esc(m.titolo)}</b><p>${esc(m.testo)}</p>${m.src?`<button class="play" data-a="${esc(m.src)}">▶ Ascolta la musica</button><p class="src">${esc(m.cred||'')}</p>`:'<p class="soon">Musica facoltativa: in preparazione.</p>'}</div>`;
 const prima=b=>b.pair?`<div class="pair"><figure class="fig"><img src="${esc(b.old.src)}" alt="${esc(b.old.cap)}" loading="lazy"><figcaption><b>${esc(b.tagL)}</b> · ${esc(b.old.cap)} Foto: ${esc(b.old.autore)}.</figcaption></figure><figure class="fig"><img src="${esc(b.new.src)}" alt="${esc(b.new.cap)}" loading="lazy"><figcaption><b>${esc(b.tagR)}</b> · ${esc(b.new.cap)} Foto: ${esc(b.new.autore)}, ${esc(b.new.licenza)}.</figcaption></figure><p class="src">${esc(b.nota||'')}</p></div>`:b.old&&b.new?`<div class="ba" style="--x:50%"><img src="${esc(b.new.src)}" alt="${esc(b.new.cap)}"><img class="old" src="${esc(b.old.src)}" alt="${esc(b.old.cap)}"><span class="tg l">${esc(b.tagL)}</span><span class="tg r">${esc(b.tagR)}</span><span class="ln"></span><span class="kn" aria-hidden="true">⇆</span><input type="range" min="0" max="100" value="50" aria-label="Confronto prima e dopo"></div><p class="src">${esc(b.nota||'Trascinate la linea per vedere il prima e il dopo.')}</p>`:'';
 /* pianta schematica (non in scala): ingresso in basso, altare in alto; i numeri aprono i capitoli */
+const apr=x=>`<div class="mus apr"><b>${esc(x.titolo)}</b>${x.src?`<div class="acts"><button class="play" data-a="${esc(x.src)}">▶ Ascolta</button><button class="rd2">📖 Leggi</button></div>`:''}<div class="txt2"${x.src?' hidden':''}>${x.testo.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>`;
 const pianta=()=>{const P=D.pianta,k='#b08a3e',i='#3a2f2b',f='#f3ece6';let s=`<svg viewBox="0 0 200 300" role="img" aria-label="${esc(P.titolo)}">`;
  s+=`<path d="M70 280 V150 H20 V110 H70 V40 Q100 10 130 40 V110 H180 V150 H130 V280 Z" fill="#fff" stroke="${i}" stroke-width="2.5"/>`;
  for(let r=0;r<4;r++){const y=172+r*26;s+=`<rect x="52" y="${y}" width="18" height="22" fill="${f}" stroke="${i}" stroke-width="1.2"/><rect x="130" y="${y}" width="18" height="22" fill="${f}" stroke="${i}" stroke-width="1.2"/>`}
@@ -89,7 +91,7 @@ C.forEach((c,i)=>{const a=D.audio&&D.audio[c.id];
  h+=`<section class="scr" data-s="${i+1}" id="${c.id}" hidden><div class="k hd">Capitolo ${i+1} di ${N}</div>
  <div class="ch-h"><h2>${esc(c.titolo)}</h2><span class="min">${c.min} min</span></div>
  ${a?`<div class="acts"><button class="play" data-a="${esc(a)}">▶ Ascolta</button><button class="rd">📖 Leggi</button></div>`:''}
- ${c.foto?fig(c.foto):''}${D.pianta&&D.pianta.in===c.id?pianta():''}<div class="txt"${a?' hidden':''}>${c.testo.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${c.prima?prima(c.prima):''}${c.musica?mus(c.musica):''}</section>`});
+ ${c.foto?fig(c.foto):''}${D.pianta&&D.pianta.in===c.id?pianta():''}<div class="txt"${a?' hidden':''}>${c.testo.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${c.prima?prima(c.prima):''}${c.musica?mus(c.musica):''}${c.apr?apr(c.apr):''}</section>`});
 const d=D.dopo;
 h+=`<section class="scr" data-s="${N+1}" hidden><div class="k hd">Fine della tappa</div>
  <div class="next">${d.n?`<div class="k">Prossima tappa · ${d.n} di 5</div><h2>${esc(d.nome)}</h2>
@@ -106,11 +108,12 @@ document.querySelector('.look').addEventListener('change',e=>{chk[e.target.datas
 
 /* audio con il paragrafo che si illumina */
 let snd=null,cur=null;
-const stop=()=>{if(snd){snd.pause();snd=null}if(cur){cur.classList.remove('on');cur.textContent=cur.closest('.mus')?'▶ Ascolta la musica':'▶ Ascolta';cur.closest('.scr').querySelectorAll('.txt p').forEach(p=>p.classList.remove('on'))}cur=null};
+const stop=()=>{if(snd){snd.pause();snd=null}if(cur){cur.classList.remove('on');cur.textContent=cur.closest('.mus:not(.apr)')?'▶ Ascolta la musica':'▶ Ascolta';cur.closest('.scr').querySelectorAll('.txt p,.txt2 p').forEach(p=>p.classList.remove('on'))}cur=null};
 document.addEventListener('click',e=>{const b=e.target.closest('.play');if(b){if(cur===b){stop();return}stop();cur=b;b.classList.add('on');b.textContent='❚❚ Pausa';
-  const sc=b.closest('.scr'),ps=b.closest('.mus')?[]:[...sc.querySelectorAll('.txt p')],len=ps.map(p=>p.textContent.length),tot=len.reduce((x,y)=>x+y,0);
+  const sc=b.closest('.scr'),ps=b.closest('.apr')?[...b.closest('.apr').querySelectorAll('.txt2 p')]:b.closest('.mus')?[]:[...sc.querySelectorAll('.txt p')],len=ps.map(p=>p.textContent.length),tot=len.reduce((x,y)=>x+y,0);
   snd=new Audio(b.dataset.a);snd.ontimeupdate=()=>{if(!snd||!snd.duration)return;const f=snd.currentTime/snd.duration*tot;let s=0,k=0;while(k<len.length-1&&s+len[k]<f){s+=len[k];k++}ps.forEach((p,j)=>p.classList.toggle('on',j===k))};
   snd.onended=stop;snd.onerror=()=>{stop();b.textContent='Audio non disponibile'};snd.play().catch(stop);return}
+ const r2=e.target.closest('.rd2');if(r2){const t=r2.closest('.apr').querySelector('.txt2');t.hidden=!t.hidden;r2.textContent=t.hidden?'📖 Leggi':'✕ Chiudi il testo';return}
  const r=e.target.closest('.rd');if(r){const t=r.closest('.scr').querySelector('.txt');t.hidden=!t.hidden;r.textContent=t.hidden?'📖 Leggi':'✕ Chiudi il testo'}});
 
 /* navigazione una schermata alla volta */
