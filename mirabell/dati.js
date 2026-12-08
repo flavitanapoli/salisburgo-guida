@@ -107,7 +107,12 @@ window.DOM={
    "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Mirabellgarten-8098.jpg"
   }
  },
- "audio": {},
+ "audio": {
+  "c1": "audio/mirabell-1.mp3",
+  "c2": "audio/mirabell-2.mp3",
+  "c3": "audio/mirabell-3.mp3",
+  "c4": "audio/mirabell-4.mp3"
+ },
  "musica": {},
  "dopo": {
   "n": 2,

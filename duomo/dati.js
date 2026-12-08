@@ -225,6 +225,7 @@ window.DOM={
   }
  },
  "audio": {
+  "c1": "audio/duomo-1.mp3",
   "c2": "audio/duomo-2.mp3"
  },
  "musica": {},

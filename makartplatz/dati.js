@@ -91,7 +91,11 @@ window.DOM={
    "link": "https://commons.wikimedia.org/wiki/File:20230610_Marko-Feingold-Steg.jpg"
   }
  },
- "audio": {},
+ "audio": {
+  "c1": "audio/makartplatz-1.mp3",
+  "c2": "audio/makartplatz-2.mp3",
+  "c3": "audio/makartplatz-3.mp3"
+ },
  "musica": {},
  "dopo": {
   "n": 3,

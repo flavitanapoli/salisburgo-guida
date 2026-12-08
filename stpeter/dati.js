@@ -118,7 +118,12 @@ window.DOM={
    "link": "https://commons.wikimedia.org/wiki/File:20230610_Petersfriedhof_Salzburg_01.jpg"
   }
  },
- "audio": {},
+ "audio": {
+  "c1": "audio/stpeter-1.mp3",
+  "c2": "audio/stpeter-2.mp3",
+  "c3": "audio/stpeter-3.mp3",
+  "c4": "audio/stpeter-4.mp3"
+ },
  "musica": {
   "c3": {
    "titolo": "«Et incarnatus est», dalla Grande Messa in do minore (i primi 4 minuti)",

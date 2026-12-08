@@ -114,7 +114,12 @@ window.DOM={
    "link": "https://commons.wikimedia.org/wiki/File:Salzburg_Getreidegasse_3_Schatz_Durchhaus-9151.jpg"
   }
  },
- "audio": {},
+ "audio": {
+  "c1": "audio/getreidegasse-1.mp3",
+  "c2": "audio/getreidegasse-2.mp3",
+  "c3": "audio/getreidegasse-3.mp3",
+  "c4": "audio/getreidegasse-4.mp3"
+ },
  "musica": {},
  "dopo": {
   "n": 4,
