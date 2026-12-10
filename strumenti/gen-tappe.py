@@ -102,6 +102,7 @@ for i, D in enumerate(tappe):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta charset="utf-8"><meta name="robots" content="noindex">
 <title>Salisburgo · La città di Mozart</title>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1d1b19"><link rel="apple-touch-icon" href="../icone/icona-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 </head><body>
