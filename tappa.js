@@ -56,6 +56,8 @@ details summary{min-height:44px;display:flex;align-items:center;font-weight:700;
 .qa{display:block;width:100%;min-height:52px;margin:8px 0;border-radius:12px;border:2px solid var(--gold);background:#fff;color:inherit;font:700 1.05rem "Atkinson Hyperlegible",system-ui,sans-serif;text-align:left;padding:10px 14px}.qa[disabled]{opacity:.55}
 .qa.si{background:#2e7d32;border-color:#2e7d32;color:#fff;opacity:1}.qa.si::after{content:" ✓"}.qa.no{background:#b3261e;border-color:#b3261e;color:#fff;opacity:1}.qa.no::after{content:" ✗"}
 .qr{font-weight:700;margin:.6em 0}.qr.si{color:#2e7d32}.qr.no{color:#b3261e}.qnx,.qre{width:100%;min-height:52px;border:0;border-radius:12px;background:#1d1b19;color:#fff;font:700 1.05rem "Atkinson Hyperlegible",system-ui,sans-serif;margin-top:6px}
+.cc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.ci{font-weight:700;margin:0 0 6px}.ca{display:block;width:100%;min-height:50px;margin:7px 0;border-radius:12px;border:2px solid var(--gold);background:#fff;color:inherit;font:700 1.02rem "Atkinson Hyperlegible",system-ui,sans-serif;text-align:left;padding:9px 14px}.ca.no{background:#b3261e;border-color:#b3261e;color:#fff}.cl{color:#2e7d32;font-weight:700;margin:4px 0}.cl b{font-size:1.3rem}
+.pw{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:18px 0;text-align:center}.pl{display:flex;justify-content:center;gap:6px;margin:8px 0}.pl span{width:40px;height:48px;border:2px solid var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 1.6rem "Cormorant Garamond",Georgia,serif;background:#fff}.pv{border:0;background:none;color:var(--goldtx);font-weight:700;text-decoration:underline;font-size:inherit;padding:4px}
 .txt2 p{margin:.6em 0}.txt2 p.on{background:color-mix(in srgb,var(--gold) 22%,transparent);border-radius:6px}
 .mus{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0}.mus b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem}.mus p{font-size:.9rem;margin:.3em 0}.mus .play{width:100%;margin-top:6px}
 .pair .fig:nth-child(2) img{aspect-ratio:1201/847;object-fit:cover;object-position:14% 100%}
@@ -72,23 +74,32 @@ const setFs=v=>{fs=Math.max(16,Math.min(26,v));document.documentElement.style.se
 setFs(fs);
 
 const fig=k=>{const p=D.foto&&D.foto[k];return p?`<figure class="fig"><img src="${esc(p.src)}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)} Foto: ${esc(p.autore)}, ${esc(p.licenza)}.</figcaption></figure>`:''};
+/* caccia al tesoro: un dettaglio facile da vedere per punto, una lettera ciascuno → MOZART */
+const CACCIA={mirabell:[['M','Nel giardino cercate un cavallo con le ali.',['un elefante','Pegaso, il cavallo alato','un orso'],1]],
+makartplatz:[['O','Sul ponte, guardate i parapetti: cosa ci hanno attaccato le coppie?',['dei lucchetti','dei palloncini','delle scarpe'],0]],
+getreidegasse:[['Z','Nella via, alzate gli occhi sopra i negozi: cosa vedete appeso?',['dei salami','delle insegne di ferro','dei cappelli'],1]],
+duomo:[['A','Nella piazza grande, in cima alla fontana: chi soffia l\'acqua verso il cielo?',['un tritone','un gatto','un pagliaccio'],0],['R','Dentro il Duomo, a sinistra dell\'ingresso: dove fu battezzato Mozart?',['in una barca','in una vasca di bronzo sui leoni','in un pozzo'],1]],
+stpeter:[['T','Nel cimitero, cosa segna molte tombe?',['delle croci di ferro battuto','delle biciclette','degli ombrelli'],0]]};
+const PAROLA='MOZART';
+let tes={};try{tes=JSON.parse(localStorage.getItem('caccia')||'{}')}catch(e){}
+const caccia=()=>{const L=CACCIA[D.slug]||[];if(!L.length)return'';return `<h3 class="lk">🔎 Caccia al tesoro</h3><p class="src">Cercate il dettaglio e scegliete la risposta: ogni risposta giusta vale una lettera della parola segreta.</p>${L.map(([l,ind,r,g])=>`<div class="cc" data-l="${l}"><p class="ci">${esc(ind)}</p>${tes[l]?`<p class="cl">✓ ${esc(r[g].charAt(0).toUpperCase()+r[g].slice(1))}. Lettera trovata: <b>${l}</b></p>`:r.map((x,j)=>`<button class="ca" data-j="${j}">${esc(x)}</button>`).join('')}</div>`).join('')}`};
+const parola=()=>`<div class="pw"><p class="qk">La parola segreta</p><div class="pl">${[...PAROLA].map(l=>`<span>${tes[l]?l:'·'}</span>`).join('')}</div><p>${[...PAROLA].every(l=>tes[l])?'Avete trovato tutte le lettere: è <b>MOZART</b>!':`Lettere trovate: ${[...PAROLA].filter(l=>tes[l]).length} su 6. <button class="pv">Mostra la parola</button>`}</p></div>`;
+const cacciaClick=e=>{const a=e.target.closest('.ca');if(a){const box=a.closest('.cc'),l=box.dataset.l,it=Object.values(CACCIA).flat().find(x=>x[0]===l);if(+a.dataset.j===it[3]){tes[l]=1;try{localStorage.setItem('caccia',JSON.stringify(tes))}catch(err){}box.innerHTML=`<p class="ci">${esc(it[1])}</p><p class="cl">✓ Giusto: ${esc(it[2][it[3]].charAt(0).toUpperCase()+it[2][it[3]].slice(1))}. Lettera trovata: <b>${l}</b></p>`}else{a.classList.add('no');a.disabled=true;a.textContent='✗ No, riprovate'}return true}
+ const v=e.target.closest('.pv');if(v){v.closest('.pw').querySelector('.pl').innerHTML=[...PAROLA].map(l=>`<span>${l}</span>`).join('');v.parentElement.textContent='La parola segreta è MOZART.';return true}return false};
 /* quiz finale (solo nell'ultima tappa): [domanda, risposte, indice della giusta] */
 const QUIZ=[
-['Pegaso, nel giardino di Mirabell, è…',['un cavallo alato','un leone alato','un\'aquila'],0],
 ['Chi popola la scala del palazzo di Mirabell?',['santi di legno','angioletti di marmo','leoni di bronzo'],1],
-['Cosa vedete sui parapetti del ponte?',['nastri colorati','bandierine','i lucchetti delle coppie'],2],
 ['Il Salzach, che avete attraversato sul ponte, è…',['un fiume','un lago','un canale'],0],
 ['Per secoli la ricchezza della città, che le ha dato anche il nome, fu…',['l\'argento','il sale','il vino'],1],
 ['Getreidegasse vuol dire…',['via dei mercanti','via del vino','via del grano'],2],
-['Cosa c\'è di ferro battuto sopra le botteghe della Getreidegasse?',['le insegne','le lanterne','i balconi'],0],
 ['Di che colore è la casa dove nacque Mozart?',['rosa','gialla','azzurra'],1],
 ['Il nome Theophilus, in latino, diventò…',['Augustus','Felix','Amadeus'],2],
 ['Che cosa del Duomo crollò nel 1944?',['la cupola','la facciata','un campanile'],0],
 ['Quanti organi ci sono nel Duomo?',['due','sette','dodici'],1],
 ['A San Pietro si prega da più di milletrecento anni. Chi?',['i cavalieri','le suore','i monaci'],2]];
 let qi=0,qok=0;
-const quizBox=()=>`<div class="quiz"><button class="qgo">🎵 Cosa vi ricordate di questa visita?<small>12 domande, si risponde con un tocco</small></button><div class="qq" hidden></div></div>`;
-const quizQ=el=>{if(qi>=QUIZ.length){el.innerHTML=`<p class="qk">Fine</p><h3>${qok===QUIZ.length?'Perfetto: 12 risposte giuste su 12!':`Avete risposto giusto a ${qok} domande su ${QUIZ.length}.`}</h3><button class="qre">↺ Ricomincia</button>`;return}
+const quizBox=()=>`<div class="quiz"><button class="qgo">🎵 Cosa vi ricordate di questa visita?<small>9 domande, si risponde con un tocco</small></button><div class="qq" hidden></div></div>`;
+const quizQ=el=>{if(qi>=QUIZ.length){el.innerHTML=`<p class="qk">Fine</p><h3>${qok===QUIZ.length?`Perfetto: ${QUIZ.length} risposte giuste su ${QUIZ.length}!`:`Avete risposto giusto a ${qok} domande su ${QUIZ.length}.`}</h3><button class="qre">↺ Ricomincia</button>`;return}
  const [d,r]=QUIZ[qi];el.innerHTML=`<p class="qk">Domanda ${qi+1} di ${QUIZ.length}</p><h3>${esc(d)}</h3>${r.map((x,j)=>`<button class="qa" data-j="${j}">${esc(x)}</button>`).join('')}<p class="qr" hidden></p><button class="qnx" hidden>${qi+1<QUIZ.length?'Avanti →':'Vedi il risultato →'}</button>`};
 const quizClick=e=>{const g=e.target.closest('.qgo');if(g){const q=g.nextElementSibling;q.hidden=!q.hidden;if(!q.hidden){qi=0;qok=0;quizQ(q)}return true}
  const a=e.target.closest('.qa');if(a){const el=a.closest('.qq');if(el.querySelector('.qa[disabled]'))return true;const giusta=QUIZ[qi][2],j=+a.dataset.j;
@@ -111,11 +122,10 @@ const C=D.capitoli,N=C.length,haAudio=Object.keys(D.audio||{}).length>0;
 
 /* schermate: 0 = arrivo, 1..N = capitoli, N+1 = fine */
 let h=`<div class="bar"><div class="w"><div class="t"><small>Tappa ${D.n} di 5</small><span id="dove">${esc(D.titolo)}</span></div><div class="sz"><a class="hm" href="../" aria-label="Tutte le tappe">☰ Tappe</a><button id="am" aria-label="Testo più piccolo">A−</button><button id="ap" aria-label="Testo più grande">A+</button></div></div></div><main class="w">`;
-let chk={};try{chk=JSON.parse(localStorage.getItem('chk'+D.n)||'{}')}catch(e){}
 h+=`<section class="scr" data-s="0"><div class="k"><a href="../">← Tutte le tappe</a> · Tappa ${D.n} di 5</div><h1>${esc(D.titolo)}</h1><p class="sub">${esc(D.sottotitolo)}</p>
  ${fig('copertina')}<span class="pill">${esc(D.durata)}</span><span class="pill">${N} capitoli</span>
  <div class="box"><b>Dove ci ritroviamo</b>${esc(D.ritrovo)}.</div>${D.nota?`<p class="src">${esc(D.nota)}</p>`:''}
- <h3 class="lk">Cosa cercare durante la tappa</h3><div class="look">${D.cerca.map((c,k)=>`<label><input type="checkbox" data-k="${k}" ${chk[k]?'checked':''}><span>${esc(c)}</span></label>`).join('')}</div>
+ ${caccia()}
  <p><b>🎧 Per ascoltare i racconti servono cuffie o auricolari collegati al telefono.</b></p>${haAudio?'':'<p class="soon">I racconti audio arriveranno presto. Per ora potete leggere.</p>'}</section>`;
 C.forEach((c,i)=>{const a=D.audio&&D.audio[c.id];
  h+=`<section class="scr" data-s="${i+1}" id="${c.id}" hidden><div class="k hd">Capitolo ${i+1} di ${N}</div>
@@ -127,7 +137,7 @@ h+=`<section class="scr" data-s="${N+1}" hidden><div class="k hd">Fine della tap
  <div class="next">${d.n?`<div class="k">Prossima tappa · ${d.n} di 5</div><h2>${esc(d.nome)}</h2>
  <a class="a1" href="${esc(d.url)}">Apri la tappa ${d.n} →</a>`:`<div class="k">Fine del cammino</div><h2>Avete visto tutte le tappe</h2><a class="a1" href="${esc(d.url)}">Torna all'elenco delle tappe</a>`}
 </div>
- ${d.n?'':quizBox()}
+ ${d.n?'':parola()+quizBox()}
  <details><summary>Fonti e crediti</summary><ul class="src">${D.fonti.map(f=>`<li><a href="${esc(f[1])}">${esc(f[0])}</a></li>`).join('')}</ul>
  ${Object.keys(D.foto||{}).length?`<p class="src"><b>Foto</b>:</p><ul class="src">${Object.values(D.foto).filter((p,i,a)=>a.findIndex(q=>q.link===p.link)===i).map(p=>`<li><a href="${esc(p.link)}">${esc(p.cap.split('.')[0])}</a>: ${esc(p.autore)}, ${p.licUrl?`<a href="${esc(p.licUrl)}">${esc(p.licenza)}</a>`:esc(p.licenza)}</li>`).join('')}</ul>`:''}
  </details></section></main>
@@ -135,12 +145,12 @@ h+=`<section class="scr" data-s="${N+1}" hidden><div class="k hd">Fine della tap
 document.body.innerHTML=h;
 document.querySelectorAll('.ba').forEach(ba=>{const r=ba.querySelector('input');r.oninput=()=>ba.style.setProperty('--x',r.value+'%')});
 $('am').onclick=()=>setFs(fs-2);$('ap').onclick=()=>setFs(fs+2);
-document.querySelector('.look').addEventListener('change',e=>{chk[e.target.dataset.k]=e.target.checked;try{localStorage.setItem('chk'+D.n,JSON.stringify(chk))}catch(err){}});
+
 
 /* audio con il paragrafo che si illumina */
 let snd=null,cur=null;
 const stop=()=>{if(snd){snd.pause();snd=null}if(cur){cur.classList.remove('on');cur.textContent=cur.closest('.mus:not(.apr)')?'▶ Ascolta la musica':'▶ Ascolta';cur.closest('.scr').querySelectorAll('.txt p,.txt2 p').forEach(p=>p.classList.remove('on'))}cur=null};
-document.addEventListener('click',e=>{if(quizClick(e))return;const b=e.target.closest('.play');if(b){if(cur===b){stop();return}stop();cur=b;b.classList.add('on');b.textContent='❚❚ Pausa';
+document.addEventListener('click',e=>{if(quizClick(e)||cacciaClick(e))return;const b=e.target.closest('.play');if(b){if(cur===b){stop();return}stop();cur=b;b.classList.add('on');b.textContent='❚❚ Pausa';
   const sc=b.closest('.scr'),ps=b.closest('.mus:not(.apr)')?[]:b.closest('.apr')?[...b.closest('.apr').querySelectorAll('.txt2 p')]:b.closest('.mus')?[]:[...sc.querySelectorAll('.txt p')],len=ps.map(p=>p.textContent.length),tot=len.reduce((x,y)=>x+y,0);
   snd=new Audio(b.dataset.a);snd.ontimeupdate=()=>{if(!snd||!snd.duration)return;const f=snd.currentTime/snd.duration*tot;let s=0,k=0;while(k<len.length-1&&s+len[k]<f){s+=len[k];k++}ps.forEach((p,j)=>p.classList.toggle('on',j===k))};
   snd.onended=stop;snd.onerror=()=>{stop();b.textContent='Audio non disponibile'};snd.play().catch(stop);return}
