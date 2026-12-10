@@ -21,7 +21,7 @@ EXTRA = {
 }
 MUSICA = {'Astro del ciel': dict(titolo='«Astro del ciel», la melodia a campane', testo='La melodia di Franz Xaver Gruber, del 1818, suonata come un carillon di campane.', src='audio/astro-del-ciel-campane.mp3', cred='Melodia di F. X. Gruber (1818), pubblico dominio. Versione a campane creata per questa guida.'), 'Grande Messa in do minore': dict(titolo='«Et incarnatus est», dalla Grande Messa in do minore (i primi 4 minuti)', testo='Le parti di soprano Mozart le scrisse per la voce di Constanze.', src='audio/mozart-et-incarnatus-breve.mp3', cred='Registrazione: St Matthew\'s Concert Choir e West London Sinfonia (2011), da IMSLP, pubblico dominio (CC0).'), 'Ave verum': dict(titolo='«Ave verum corpus»', testo='Mozart lo scrisse nel giugno 1791, meno di sei mesi prima di morire.', src='audio/mozart-ave-verum.mp3', cred='Registrazione: coro e orchestra di Senftenberg (2008), caricata da Ssolbergj su Wikimedia Commons, CC BY-SA 3.0.')}
 # Versioni dei file: aumentale quando cambiano, così i telefoni scaricano quelli nuovi.
-DATI_V, TAPPA_V = 25, 14
+DATI_V, TAPPA_V = 25, 15
 txt = open(src, encoding='utf-8').read()
 parti = re.split(r'\n# Tappa ', txt)[1:]
 tappe = []
