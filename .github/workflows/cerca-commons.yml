@@ -1,0 +1,37 @@
+# Cerca file audio su Wikimedia Commons (il cloud di Claude non raggiunge Commons) e salva i risultati.
+name: Cerca su Commons
+on:
+  workflow_dispatch:
+    inputs:
+      q:
+        description: testo da cercare
+        required: true
+permissions:
+  contents: write
+jobs:
+  cerca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cerca
+        env:
+          Q: ${{ github.event.inputs.q }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          ua={'User-Agent':'guida-audio-salisburgo/1.0 (github actions)'}
+          def get(p):
+              u='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(p)
+              return json.load(urllib.request.urlopen(urllib.request.Request(u,headers=ua)))
+          r=get(dict(action='query',format='json',generator='search',gsrsearch=os.environ['Q']+' filetype:audio',gsrnamespace=6,gsrlimit=30,prop='imageinfo',iiprop='url|size|extmetadata|mime'))
+          out=[]
+          for p in (r.get('query',{}).get('pages',{}) or {}).values():
+              ii=p['imageinfo'][0]; m=ii.get('extmetadata',{})
+              g=lambda k:(m.get(k,{}).get('value') or '')[:300]
+              out.append(dict(t=p['title'],url=ii['url'],size=ii.get('size'),dur=ii.get('duration'),lic=g('LicenseShortName'),artist=g('Artist'),desc=g('ImageDescription'),credit=g('Credit')))
+          json.dump(out,open('strumenti/commons-ricerca.json','w'),ensure_ascii=False,indent=1)
+          PY
+      - name: Salva
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add strumenti/commons-ricerca.json && git commit -m "Ricerca Commons" && git push || echo "niente"
