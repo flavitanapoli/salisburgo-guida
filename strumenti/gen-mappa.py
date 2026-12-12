@@ -14,7 +14,10 @@ BAGNI = [dict(nome='Mirabellgarten, Vogelhaus (posizione indicativa)', lat=47.80
          dict(nome='Wiener-Philharmoniker-Gasse 2B', lat=47.79875, lon=13.04293, acc=True, pag=True),
          dict(nome='Dombögen, Kapitelplatz 9', lat=47.79739, lon=13.04574, acc=False, pag=True)]
 FIUME = [(47.7955, 13.0560), (47.7980, 13.0520), (47.7998, 13.0490), (47.8010, 13.0460), (47.8015, 13.0440), (47.80176, 13.04218), (47.8025, 13.0405), (47.8045, 13.0380), (47.8075, 13.0352)]  # indicativo
-PRANZO = dict(nome='Mensa NAWI', via='Hellbrunner Straße 34', lat=47.78846, lon=13.06045)
+# Provvisorio (12/12/2026): le due mense in valutazione e la Fortezza, per confrontare le distanze.
+EXTRA = [dict(t='🍴 Mensa 1', nome='Mensa 1 · Mensa Uni Mozarteum', via='Mirabellplatz 1 (posizione indicativa)', lat=47.80500, lon=13.04320),
+         dict(t='🍴 Mensa 2', nome='Mensa 2 · Mensa NAWI', via='Hellbrunner Straße 34', lat=47.78846, lon=13.06045),
+         dict(t='🏰 Fortezza', nome='Fortezza di Hohensalzburg', via='Sul colle sopra St. Peter', lat=47.79500, lon=13.04750)]
 lat0, lat1, lon0, lon1 = 47.7958, 47.8065, 13.0395, 13.0480
 W = 600; ratio = ((lon1 - lon0) * math.cos(math.radians(47.8))) / (lat1 - lat0); H = round(W / ratio)
 xy = lambda la, lo: ((lo - lon0) / (lon1 - lon0) * W, (lat1 - la) / (lat1 - lat0) * H)
@@ -31,7 +34,7 @@ open(os.path.join(out, 'mappa', 'mappa-v1.svg'), 'w').write(svg)
 pc = lambda la, lo: [round(v, 2) for v in ((lo - lon0) / (lon1 - lon0) * 100, (lat1 - la) / (lat1 - lat0) * 100)]
 M = dict(img='mappa/mappa-v1.svg', ratio=round(ratio, 4), proj=dict(lon0=lon0, lon1=lon1, lat0=lat0, lat1=lat1),
          pins=[dict(n=n, nome=nm, url=u, x=pc(a, b)[0], y=pc(a, b)[1], lat=a, lon=b) for n, nm, u, a, b in PINS],
-         via=[[a, b] for a, b in VIA], pranzo=PRANZO,
+         via=[[a, b] for a, b in VIA], extra=EXTRA,
          bagni=[dict(w, x=pc(w['lat'], w['lon'])[0], y=pc(w['lat'], w['lon'])[1]) for w in BAGNI])
 open(os.path.join(out, 'mappa-dati.js'), 'w').write('/* creato da strumenti/gen-mappa.py: non modificare a mano */\nwindow.MAPPA=%s;\n' % json.dumps(M, ensure_ascii=False))
 print('ok', W, H)

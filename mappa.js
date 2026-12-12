@@ -23,7 +23,7 @@ const css=`.mp{position:relative;width:100%;border-radius:14px;overflow:hidden;b
 .pin.fu .spillo{transform:scale(.8)}
 .mp .me{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 8px rgba(26,115,232,.25)}
 .mp .me[hidden]{display:none}
-.wc{display:inline-flex;align-items:center;gap:1px;background:#fff;border:2px solid #2b2420;border-radius:8px;padding:1px 4px;font:700 13px/20px "Atkinson Hyperlegible",system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.35);white-space:nowrap}.wc.acc{border-color:#1a5fb4}.wc i{font-style:normal;color:#7a5f26;margin-left:2px}
+.wc.ex{border-color:#7a5f26;color:#2b2420}.wc{display:inline-flex;align-items:center;gap:1px;background:#fff;border:2px solid #2b2420;border-radius:8px;padding:1px 4px;font:700 13px/20px "Atkinson Hyperlegible",system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.35);white-space:nowrap}.wc.acc{border-color:#1a5fb4}.wc i{font-style:normal;color:#7a5f26;margin-left:2px}
 .pin.wcp{transform:translate(-50%,-50%)}`;
 const e=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const spillo=(t,cl)=>`<span class="spillo${cl||''}"><i></i><b>${t}</b></span>`;
@@ -52,13 +52,11 @@ const vera=(el,base)=>{const M=window.MAPPA,L=window.L;
  const pop=(n,nome,url)=>`<b>Tappa ${n}</b><span class="nm">${e(nome)}</span><a class="ap" href="${base+url}">Apri la tappa ▶</a>`;
  const tutti=[...M.pins];if(M.fuori)tutti.unshift(M.fuori);
  const mk={};tutti.forEach(p=>{mk[p.n]=L.marker([p.lat,p.lon],{icon:ico(p.n),title:'Tappa '+p.n+', '+p.nome}).addTo(map).bindPopup(pop(p.n,p.nome,p.url))});
- let mp=null;if(M.pranzo)mp=L.marker([M.pranzo.lat,M.pranzo.lon],{icon:ico('🍴',' pr')}).addTo(map).bindPopup(`<span class="nm">${e(M.pranzo.nome)}</span>${e(M.pranzo.via||'')}`);
+ (M.extra||[]).forEach(x=>L.marker([x.lat,x.lon],{icon:L.divIcon({className:'',html:`<span class="wc ex">${e(x.t)}</span>`,iconSize:[96,28],iconAnchor:[48,14],popupAnchor:[0,-12]}),title:x.nome}).addTo(map).bindPopup(`<span class="nm">${e(x.nome)}</span>${e(x.via||'')}`));
  (M.bagni||[]).forEach(w=>L.marker([w.lat,w.lon],{icon:L.divIcon({className:'',html:`<span class="wc${w.acc?' acc':''}">🚻${w.acc?'♿':''}${w.pag?'<i>€</i>':''}</span>`,iconSize:[44,28],iconAnchor:[22,14],popupAnchor:[0,-12]}),title:'Bagno: '+w.nome}).addTo(map).bindPopup(`<b>Bagno pubblico</b><span class="nm">${e(w.nome)}</span>${w.acc?'Accessibile in carrozzina. ':'Non accessibile in carrozzina. '}${w.pag?'A pagamento.':'Gratuito.'}`));
- const fit=()=>{map.invalidateSize();map.fitBounds(L.latLngBounds(M.pins.map(p=>[p.lat,p.lon])),{padding:[34,34]})};fit();setTimeout(fit,300);
+ const fit=()=>{map.invalidateSize();map.fitBounds(L.latLngBounds([...M.pins,...(M.extra||[])].map(p=>[p.lat,p.lon])),{padding:[34,34]})};fit();setTimeout(fit,300);
  if(M.fuori){const b=document.createElement('button');b.className='mp0';b.textContent='↖ 0 · Pöstlingberg';box.appendChild(b);
   L.DomEvent.disableClickPropagation(b);b.onclick=()=>{map.flyTo([M.fuori.lat,M.fuori.lon],15);setTimeout(()=>mk[0].openPopup(),900)}}
- if(mp){const b=document.createElement('button');b.className='mp0';b.textContent='🍴 Pranzo';box.appendChild(b);
-  L.DomEvent.disableClickPropagation(b);let su=false;b.onclick=()=>{su=!su;if(su){map.flyTo([M.pranzo.lat,M.pranzo.lon],16);setTimeout(()=>mp.openPopup(),900);b.textContent='↩ Le tappe'}else{map.closePopup();fit();b.textContent='🍴 Pranzo'}}}
  stato={tipo:'vera',map,me:null}};
 
 window.disegnaMappa=function(el,base){
