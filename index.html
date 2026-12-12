@@ -76,8 +76,8 @@ footer{color:var(--soft);font-size:.8rem;text-align:center;padding:18px 0 40px}
 <ol class="line" id="tappe"></ol>
 <footer>Per qualsiasi problema scrivete nel gruppo WhatsApp della gita.</footer>
 </div>
-<script src="mappa-dati.js?v=2"></script>
-<script src="mappa.js?v=3"></script>
+<script src="mappa-dati.js?v=3"></script>
+<script src="mappa.js?v=4"></script>
 <script>
 /* le tappe: url vuoto = pagina non ancora pronta */
 const T=[
@@ -113,7 +113,7 @@ const tappa=async dir=>{const s=new Set([abs(dir,'./'),abs(dir,'index.html')]);
   Object.values(D.audio||{}).forEach(a=>s.add(abs(dir,a)));Object.values(D.musica||{}).forEach(m=>s.add(abs(dir,m.src)));
   Object.values(D.foto||{}).forEach(f=>s.add(abs(dir,f.src)));if(D.mappa)s.add(abs(dir,D.mappa.img))}
  return s};
-const list=async()=>{const s=new Set([abs('./','./'),abs('./','index.html'),abs('./','manifest.webmanifest'),abs('./','audio/mozart-nachtmusik.mp3'),abs('./','icone/icona-192.png'),abs('./','icone/icona-512.png'),abs('./','icone/icona-180.png'),abs('./','mappa.js?v=3'),abs('./','mappa-dati.js?v=2'),abs('./','mappa/mappa-v1.svg'),abs('./','tappa.js?v=17')]);
+const list=async()=>{const s=new Set([abs('./','./'),abs('./','index.html'),abs('./','manifest.webmanifest'),abs('./','audio/mozart-nachtmusik.mp3'),abs('./','icone/icona-192.png'),abs('./','icone/icona-512.png'),abs('./','icone/icona-180.png'),abs('./','mappa.js?v=4'),abs('./','mappa-dati.js?v=3'),abs('./','mappa/mappa-v1.svg'),abs('./','tappa.js?v=17')]);
  for(const t of T.filter(t=>t.url)){(await tappa(t.url)).forEach(x=>s.add(x))}
  document.querySelectorAll('audio[src],img[src]').forEach(x=>s.add(x.src));return [...s]};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
