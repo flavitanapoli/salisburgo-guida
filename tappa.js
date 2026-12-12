@@ -58,6 +58,7 @@ details summary{min-height:44px;display:flex;align-items:center;font-weight:700;
 .qr{font-weight:700;margin:.6em 0}.qr.si{color:#2e7d32}.qr.no{color:#b3261e}.qnx,.qre{width:100%;min-height:52px;border:0;border-radius:12px;background:#1d1b19;color:#fff;font:700 1.05rem "Atkinson Hyperlegible",system-ui,sans-serif;margin-top:6px}
 .cc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.ci{font-weight:700;margin:0 0 6px}.ca{display:block;width:100%;min-height:50px;margin:7px 0;border-radius:12px;border:2px solid var(--gold);background:#fff;color:inherit;font:700 1.02rem "Atkinson Hyperlegible",system-ui,sans-serif;text-align:left;padding:9px 14px}.ca.no{background:#b3261e;border-color:#b3261e;color:#fff}.cl{color:#2e7d32;font-weight:700;margin:4px 0}.cl b{font-size:1.3rem}
 .pw{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:18px 0;text-align:center}.pl{display:flex;justify-content:center;gap:6px;margin:8px 0}.pl span{width:40px;height:48px;border:2px solid var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 1.6rem "Cormorant Garamond",Georgia,serif;background:#fff}.pv{border:0;background:none;color:var(--goldtx);font-weight:700;text-decoration:underline;font-size:inherit;padding:4px}
+.rit{background:var(--panel);border-left:4px solid var(--gold);border-radius:10px;padding:8px 12px;margin:6px 0 14px;font-size:.95rem}.cz{margin:16px 0;border:2px solid var(--gold);border-radius:14px;padding:4px 14px;background:#fff}.cz summary{font-weight:700;padding:10px 0;cursor:pointer;font-size:1.05rem}.cz summary small{font-weight:400;color:var(--soft)}
 .txt2 p{margin:.6em 0}.txt2 p.on{background:color-mix(in srgb,var(--gold) 22%,transparent);border-radius:6px}
 .mus{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0}.mus b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem}.mus p{font-size:.9rem;margin:.3em 0}.mus .play{width:100%;margin-top:6px}
 .pair .fig:nth-child(2) img{aspect-ratio:1201/847;object-fit:cover;object-position:14% 100%}
@@ -75,15 +76,15 @@ setFs(fs);
 
 const fig=k=>{const p=D.foto&&D.foto[k];return p?`<figure class="fig"><img src="${esc(p.src)}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)} Foto: ${esc(p.autore)}, ${esc(p.licenza)}.</figcaption></figure>`:''};
 /* caccia al tesoro: un dettaglio facile da vedere per punto, una lettera ciascuno → MOZART */
-const CACCIA={mirabell:[['M','Nel giardino cercate un cavallo con le ali.',['un elefante','Pegaso, il cavallo alato','un orso'],1]],
-makartplatz:[['O','Sul ponte, guardate i parapetti: cosa ci hanno attaccato le coppie?',['dei lucchetti','dei palloncini','delle scarpe'],0]],
-getreidegasse:[['Z','Nella via, alzate gli occhi sopra i negozi: cosa vedete appeso?',['dei salami','delle insegne di ferro','dei cappelli'],1]],
-duomo:[['A','In cima alla fontana: chi soffia l\'acqua verso il cielo?',['un tritone','un gatto','un pagliaccio'],0,'Fuori, nella piazza · 1 di 2'],['R','A sinistra dell\'ingresso: dove fu battezzato Mozart?',['in una barca','in una vasca di bronzo sui leoni','in un pozzo'],1,'Dentro il Duomo · 2 di 2']],
-stpeter:[['T','Nel cimitero, cosa segna molte tombe?',['delle croci di ferro battuto','delle biciclette','degli ombrelli'],0]]};
+const CACCIA={mirabell:[['M','Nel giardino avete visto un cavallo con le ali: chi è?',['un elefante','Pegaso, il cavallo alato','un orso'],1]],
+makartplatz:[['O','Sul ponte, cosa avevano attaccato le coppie ai parapetti?',['dei lucchetti','dei palloncini','delle scarpe'],0]],
+getreidegasse:[['Z','Nella via, cosa avete visto appeso sopra i negozi?',['dei salami','delle insegne di ferro','dei cappelli'],1]],
+duomo:[['A','In cima alla fontana della piazza: chi soffiava l\'acqua verso il cielo?',['un tritone','un gatto','un pagliaccio'],0,'Fuori, nella piazza · 1 di 2'],['R','Nella prima cappella a sinistra: dove fu battezzato Mozart?',['in una barca','in una vasca di bronzo sui leoni','in un pozzo'],1,'Dentro il Duomo · 2 di 2']],
+stpeter:[['T','Nel cimitero, cosa avete visto su molte tombe?',['delle croci di ferro battuto','delle biciclette','degli ombrelli'],0]]};
 const PREMIO={titolo:'Il premio: «Eine kleine Nachtmusik», primo movimento',testo:'Per chi ha trovato tutte le lettere: la melodia scritta sul pentagramma della pagina iniziale.',src:'../audio/mozart-nachtmusik.mp3',cred:'Registrazione: Advent Chamber Orchestra (stagione 2005-06), da Wikimedia Commons, CC BY-SA 2.0.'};
 const PAROLA='MOZART';
 let tes={};try{tes=JSON.parse(localStorage.getItem('caccia')||'{}')}catch(e){}
-const caccia=()=>{const L=CACCIA[D.slug]||[];if(!L.length)return'';return `<h3 class="lk">🔎 Caccia al tesoro</h3><p class="src">Cercate il dettaglio e scegliete la risposta: ogni risposta giusta vale una lettera della parola segreta. Chi trova tutte le lettere avrà un regalo musicale alla fine.</p>${L.map(([l,ind,r,g,et])=>`<div class="cc" data-l="${l}">${et?`<p class="qk">${esc(et)}</p>`:''}<p class="ci">${esc(ind)}</p>${tes[l]?`<p class="cl">✓ ${esc(r[g].charAt(0).toUpperCase()+r[g].slice(1))}. Lettera trovata: <b>${l}</b></p>`:r.map((x,j)=>`<button class="ca" data-j="${j}">${esc(x)}</button>`).join('')}</div>`).join('')}`};
+const caccia=()=>{const L=CACCIA[D.slug]||[];if(!L.length)return'';return `<p class="src">Avete guardato bene? Scegliete la risposta: ogni risposta giusta vale una lettera della parola segreta. Se non ricordate, potete ancora guardarvi intorno. Chi trova tutte le lettere avrà un regalo musicale alla fine.</p>${L.map(([l,ind,r,g,et])=>`<div class="cc" data-l="${l}">${et?`<p class="qk">${esc(et)}</p>`:''}<p class="ci">${esc(ind)}</p>${tes[l]?`<p class="cl">✓ ${esc(r[g].charAt(0).toUpperCase()+r[g].slice(1))}. Lettera trovata: <b>${l}</b></p>`:r.map((x,j)=>`<button class="ca" data-j="${j}">${esc(x)}</button>`).join('')}</div>`).join('')}`};
 const parola=()=>`<div class="pw"><p class="qk">La parola segreta</p><div class="pl">${[...PAROLA].map(l=>`<span>${tes[l]?l:'·'}</span>`).join('')}</div><p>${[...PAROLA].every(l=>tes[l])?'Avete trovato tutte le lettere: è <b>MOZART</b>!</p>'+mus(PREMIO)+'<p>':`Lettere trovate: ${[...PAROLA].filter(l=>tes[l]).length} su 6. <button class="pv">Mostra la parola</button>`}</p>${[...PAROLA].some(l=>tes[l])?'<p><button class="pv prs">↺ Ricomincia la caccia</button></p>':''}</div>`;
 const cacciaClick=e=>{const a=e.target.closest('.ca');if(a){const box=a.closest('.cc'),l=box.dataset.l,it=Object.values(CACCIA).flat().find(x=>x[0]===l);if(+a.dataset.j===it[3]){tes[l]=1;try{localStorage.setItem('caccia',JSON.stringify(tes))}catch(err){}box.innerHTML=`${it[4]?`<p class="qk">${esc(it[4])}</p>`:''}<p class="ci">${esc(it[1])}</p><p class="cl">✓ Giusto! ${esc(it[2][it[3]].charAt(0).toUpperCase()+it[2][it[3]].slice(1))}. Lettera trovata: <b>${l}</b></p>`;document.querySelectorAll('.pw').forEach(w=>w.outerHTML=parola())}else{a.classList.add('no');a.disabled=true;a.textContent='✗ No, riprovate'}return true}
  const rs=e.target.closest('.prs');if(rs){if(!rs.dataset.ok){rs.dataset.ok=1;rs.textContent='Toccate di nuovo per cancellare le lettere trovate';return true}tes={};try{localStorage.removeItem('caccia')}catch(err){}location.reload();return true}
@@ -124,22 +125,18 @@ const C=D.capitoli,N=C.length,haAudio=Object.keys(D.audio||{}).length>0;
 
 /* schermate: 0 = arrivo, 1..N = capitoli, N+1 = fine */
 let h=`<div class="bar"><div class="w"><div class="t"><small>Tappa ${D.n} di 5</small><span id="dove">${esc(D.titolo)}</span></div><div class="sz"><a class="hm" href="../" aria-label="Tutte le tappe">☰ Tappe</a><button id="am" aria-label="Testo più piccolo">A−</button><button id="ap" aria-label="Testo più grande">A+</button></div></div></div><main class="w">`;
-h+=`<section class="scr" data-s="0"><div class="k"><a href="../">← Tutte le tappe</a> · Tappa ${D.n} di 5</div><h1>${esc(D.titolo)}</h1><p class="sub">${esc(D.sottotitolo)}</p>
- ${fig('copertina')}<span class="pill">${esc(D.durata)}</span><span class="pill">${N} capitoli</span>
- <div class="box"><b>Dove ci ritroviamo</b>${esc(D.ritrovo)}.</div>${D.nota?`<p class="src">${esc(D.nota)}</p>`:''}
- ${caccia()}
- <p><b>🎧 Per ascoltare i racconti servono cuffie o auricolari collegati al telefono.</b></p>${haAudio?'':'<p class="soon">I racconti audio arriveranno presto. Per ora potete leggere.</p>'}</section>`;
 C.forEach((c,i)=>{const a=D.audio&&D.audio[c.id];
- h+=`<section class="scr" data-s="${i+1}" id="${c.id}" hidden><div class="k hd">Capitolo ${i+1} di ${N}</div>
+ h+=`<section class="scr" data-s="${i+1}" id="${c.id}" hidden>${i===0?`<div class="k"><a href="../">← Tutte le tappe</a> · Tappa ${D.n} di 5</div><h1>${esc(D.titolo)}</h1><p class="rit">📍 <b>Ci ritroviamo</b> ${esc(D.ritrovo)}.</p>`:''}<div class="k hd">Capitolo ${i+1} di ${N}</div>
  <div class="ch-h"><h2>${esc(c.titolo)}</h2><span class="min">${c.min} min</span></div>
  ${a?`<div class="acts"><button class="play" data-a="${esc(a)}">▶ Ascolta</button><button class="rd">📖 Leggi</button></div>`:''}
  ${c.foto?fig(c.foto):''}<div class="txt"${a?' hidden':''}>${c.testo.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${c.prima?prima(c.prima):''}${c.musica?mus(c.musica):''}${c.apr?apr(c.apr):''}${D.pianta&&D.pianta.punti.some(p=>p.cap===c.id)?pianta(c.id):''}</section>`});
 const d=D.dopo;
 h+=`<section class="scr" data-s="${N+1}" hidden><div class="k hd">Fine della tappa</div>
+ ${CACCIA[D.slug]?`<details class="cz"><summary>🔎 Caccia al tesoro · <small>facoltativa</small></summary>${caccia()}</details>`:''}
  <div class="next">${d.n?`<div class="k">Prossima tappa · ${d.n} di 5</div><h2>${esc(d.nome)}</h2>
  <a class="a1" href="${esc(d.url)}">Apri la tappa ${d.n} →</a>`:`<div class="k">Fine del cammino</div><h2>Avete visto tutte le tappe</h2><a class="a1" href="${esc(d.url)}">Torna all'elenco delle tappe</a>`}
 </div>
- ${d.n?'':parola()+quizBox()}
+${d.n?'':parola()+quizBox()}
  <details><summary>Fonti e crediti</summary><ul class="src">${D.fonti.map(f=>`<li><a href="${esc(f[1])}">${esc(f[0])}</a></li>`).join('')}</ul>
  ${Object.keys(D.foto||{}).length?`<p class="src"><b>Foto</b>:</p><ul class="src">${Object.values(D.foto).filter((p,i,a)=>a.findIndex(q=>q.link===p.link)===i).map(p=>`<li><a href="${esc(p.link)}">${esc(p.cap.split('.')[0])}</a>: ${esc(p.autore)}, ${p.licUrl?`<a href="${esc(p.licUrl)}">${esc(p.licenza)}</a>`:esc(p.licenza)}</li>`).join('')}</ul>`:''}
  </details></section></main>
@@ -161,13 +158,13 @@ document.addEventListener('click',e=>{if(quizClick(e)||cacciaClick(e))return;con
 
 /* navigazione una schermata alla volta */
 const S=[...document.querySelectorAll('.scr')],L=S.length;
-const nome=i=>i===0?'Arrivo':i<=N?C[i-1].titolo:'Fine della tappa';
+const nome=i=>i<N?C[i].titolo:'Fine della tappa';
 let i=0;try{const m=/^#s(\d+)$/.exec(location.hash);if(m)i=Math.min(L-1,+m[1])}catch(e){}
 const show=k=>{stop();i=k;S.forEach((s,j)=>s.hidden=j!==k);$('nb').disabled=k===0;
- $('nf').innerHTML=k===0?`Cominciamo →<small>${esc(C[0].titolo)}</small>`:k<L-1?`Avanti →<small>${esc(nome(k+1))}</small>`:(d.n?`Tappa ${d.n} →<small>${esc(d.nome)}</small>`:'Tutte le tappe →');
- $('nc').textContent=(k+1)+' di '+L;$('dove').textContent=k===0?D.titolo:D.titolo+' · '+nome(k);
+ $('nf').innerHTML=k<L-1?`Avanti →<small>${esc(nome(k+1))}</small>`:(d.n?`Tappa ${d.n} →<small>${esc(d.nome)}</small>`:'Tutte le tappe →');
+ $('nc').textContent=(k+1)+' di '+L;$('dove').textContent=D.titolo+' · '+nome(k);
  try{history.replaceState(null,'','#s'+k)}catch(e){}window.scrollTo(0,0)};
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const k=C.findIndex(c=>c.id===g.dataset.go);if(k>=0)show(k+1)}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const k=C.findIndex(c=>c.id===g.dataset.go);if(k>=0)show(k)}});
 $('nb').onclick=()=>i>0&&show(i-1);$('nf').onclick=()=>i<L-1?show(i+1):(location.href=d.url);
 show(i);
 })();
